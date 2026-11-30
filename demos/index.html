@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Four browser-based engineering demos from Cuhawk's Blog.">
+  <meta name="description" content="Interactive browser-based security & AI engineering demos by Soural D (sourald.com).">
   <meta name="color-scheme" content="dark">
-  <title>Engineering demos · Cuhawk's Blog</title>
+  <title>Interactive Engineering Demos · Soural D (sourald.com)</title>
+  <link rel="canonical" href="https://sourald.com/demos/">
   <link rel="stylesheet" href="demos.css">
   <script defer src="scenarios.js"></script>
   <script defer src="demos.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap"><a href="../">← Cuhawk’s Blog</a><span>Interactive demos</span></div>
+    <div class="wrap"><a href="../">← sourald.com</a><span><a href="../writing/">Case Studies</a> · Interactive Demos</span></div>
   </header>
   <main class="wrap">
     <h1>Engineering demos</h1>
@@ -82,6 +83,18 @@
         <thead><tr><th scope="col">Model</th><th scope="col">Latency</th><th scope="col">Cost</th><th scope="col">Quality / 100</th><th scope="col">Decision</th></tr></thead>
         <tbody id="models"></tbody>
       </table>
+      <p class="source"><a href="https://github.com/cuhawk/p2InferRoute">p2InferRoute project ↗</a> · <a href="../writing/deterministic-agent-evals-and-kv-routing/">Read routing & eval case study →</a></p>
+    </section>
+
+    <section id="more-systems">
+      <h2>More Benchmarked Security &amp; AI Systems</h2>
+      <p>Explore the full architecture teardowns and reproducible benchmarks on <a href="../writing/">sourald.com/writing</a>:</p>
+      <ul>
+        <li><a href="../writing/mcp-zero-trust-sandboxing/"><strong>MCPShield</strong></a> — Default-deny MCP proxy, OAuth 2.1 attenuation, SPIFFE mTLS, BM25 pruning (91.6% token cut) &amp; Bubblewrap sandbox (2.525 ms p50).</li>
+        <li><a href="../writing/oauth21-postgres-force-rls/"><strong>BastionAuth &amp; AegisMesh</strong></a> — Go OAuth 2.1 + Postgres 16 FORCE RLS (4,365 req/s) and Cilium/Istio/Tetragon/Kyverno policy compiler (115/115 hostile mutations caught).</li>
+        <li><a href="https://github.com/cuhawk/SignalLedger"><strong>SignalLedger</strong></a> — Go + DuckDB OCSF telemetry, RFC 6962 Merkle proofs &amp; 27 ISO 42001 / EU AI Act checks (94.9 ms).</li>
+        <li><a href="https://github.com/cuhawk/Harness3"><strong>Harness3</strong></a> — Durable SQLite crash-replay agent runtime (6/6 crashes recovered, 0 duplicate side effects) &amp; signed HITL approvals.</li>
+      </ul>
     </section>
   </main>
 </body>
