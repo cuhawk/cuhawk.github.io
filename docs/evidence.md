@@ -1,0 +1,50 @@
+# Engineering Evidence, Benchmarks & Upstream Contributions
+
+A single verification ledger linking every public Core AI benchmark, interactive tool, passing test suite, and upstream open-source reproduction/patch maintained by **Soural D (`cuhawk`)**.
+
+- **Lab Notes & RSS:** [All Lab Notes](notes/index.md) · [`feed.xml`](feed.xml)
+- **Zero-Install Calculators:** [Core AI Systems Tools](tools/index.html)
+
+---
+
+## 1. Public Core AI Repositories & Verified Test Suites
+
+| Repository | Scope | Verified Automated Checks | Key Empirical Artifact |
+| :--- | :--- | :--- | :--- |
+| **[`cuhawk/ctx-profiler`](https://github.com/cuhawk/ctx-profiler)** (`v0.1.0`) | Multi-agent coding-session token profiler, compaction simulator, stdio MCP server & agent skill | **`48` pytest passed** · exact MECE integer token-sum invariant | `8,501,429` tokens / `182` turns (`56.84%` avoidable waste; `-61.65%` under `combined-all`) · [`context_waste_report.csv`](https://github.com/cuhawk/ctx-profiler/blob/main/benchmarks/context_waste_report.csv) |
+| **[`cuhawk/p2InferRoute`](https://github.com/cuhawk/p2InferRoute)** (`v0.2.0`) | Prefix-affinity LLM routing gateway, `kvroute-bench`, `<think>` strip & `oneOf` schema normalization | **`199` pytest passed** · `0` ruff · `0` mypy (`48` files) | Live `llama.cpp` prefix routing (`46.74% → 55.76%` KV hit, p99 TTFT `-23.8%`, TPOT `-41.7%`) + live **RTX 5080** offload cliff (`-62.0%` decode at 8 CPU layers) · [`rtx5080_27b_offload_sweep.csv`](https://github.com/cuhawk/p2InferRoute/blob/main/benchmarks/rtx5080_27b_offload_sweep.csv) |
+| **[`cuhawk/Harness3`](https://github.com/cuhawk/Harness3)** (`v0.2.0`) | Durable SQLite WAL agent runtime + `agent-chaos` real OS `SIGKILL` fault-injection harness | **`317` pytest + `13` subtests passed** | **240 live OS process kills** across 4 crash boundaries (`160` naive dups vs `80` uncoordinated dups vs **`0`** WAL-journal dups) · [`agent_chaos_matrix.csv`](https://github.com/cuhawk/Harness3/blob/master/benchmarks/agent_chaos_matrix.csv) |
+| **[`cuhawk/AgentReliabilityLab`](https://github.com/cuhawk/AgentReliabilityLab)** (`v0.2.0`) | Deterministic eval & RLVR verifier harness + `bench-audit` reproducibility & denominator checker | **`74` pytest passed** · `0` ruff · `0` mypy (`55` files) | `LongMemEval`/`LoCoMo`/RAG audit catching `+10.77 pp` silent denominator inflation + Wilson & paired bootstrap 95% CIs · [`bench_audit_sample_report.csv`](https://github.com/cuhawk/AgentReliabilityLab/blob/main/benchmarks/bench_audit_sample_report.csv) |
+| **[`cuhawk/GraphRAGAgent`](https://github.com/cuhawk/GraphRAGAgent)** (`v0.2.0`) | Hybrid GraphRAG + SPARQL/SQL MCP agent + `doc-hierarchy-bench` 4-way retrieval ablation | **`129` pytest passed** · `0` ruff · `0` mypy (`71` files) | 48-query hierarchy ablation (`0.5208 → 1.0000` Recall@5, `0.4050 → 0.9167` MRR@10, `0.1458 → 0.8542` section attribution) · [`doc_hierarchy_ablation.csv`](https://github.com/cuhawk/GraphRAGAgent/blob/main/benchmarks/doc_hierarchy_ablation.csv) |
+| **[`cuhawk/grpo-16gb`](https://github.com/cuhawk/grpo-16gb)** (`v0.1.0`) | Reproducible 16 GB / Colab GRPO & RLVR post-training harness with deterministic verifiers & 3-seed CIs | **`24` pytest passed** · `0` ruff | Zero-leakage `200`/`60` train/eval splits, Schulman $k_3$ KL, 1,000-sample bootstrap CIs, analytical + probed VRAM table (`1.5B–27B`, `G=4,8`) |
+
+---
+
+## 2. Live Hardware Experiments (Reproducible Raw Data)
+
+| Experiment | Hardware & Engine | Key Verified Measurement | Lab Note |
+| :--- | :--- | :--- | :--- |
+| **27B Offload Cliff Sweep** | `RTX 5080 Laptop 16 GB (sm_120)` · `llama.cpp b12167 (240d68fcf)` | `IQ4_XS-16GB-Turbo`: `33.67 tok/s` (`ngl=99`) → `12.78 tok/s` (`ngl=56`, **`-62.0%`**) → `2.91 tok/s` (`ngl=0`) | [Read Note →](notes/rtx5080-27b-offload-cliff-and-kv-audit.md) |
+| **Multi-Turn KV & `<think>` Audit** | `RTX 5080 16 GB` · live `llama-server b12167` | `<think>` reinjection forces **`6.7×`** more re-evaluated tokens/turn (`33 → 220`) and `+26%` prompt latency; `--cache-reuse 256` saves `~10%` latency for `+273 MiB` VRAM | [Read Note →](notes/rtx5080-27b-offload-cliff-and-kv-audit.md) |
+| **DeepSeek-V4-Flash & Qwen3.8-27B Residency** | `RTX 5080 16 GB` | Raised `DeepSeek-V4-Flash` MoE decode `7.1 → 14.05 tok/s`; tuned `Qwen3.8-27B` `127k` context residency | [Local AI Notes →](local-ai/index.md) |
+
+---
+
+## 3. Upstream Core AI Issue Reproductions & Verified Patches (Prepared Against Live `HEAD`)
+
+Every patch below was verified against live upstream `HEAD` on `2026-11-30` with local fail-before / pass-after tests and clean `git apply --reverse --check`:
+
+| Upstream Repo & Issue | Audited `HEAD` | Verified Reproduction / Surgical Patch | Status |
+| :--- | :---: | :--- | :--- |
+| **`ggml-org/llama.cpp`** [#11970](https://github.com/ggml-org/llama.cpp/issues/11970) | `808d1fed` | `+97` line `ServerPreset.tinyllama2()` server test reproducing Turn-2 BPE re-tokenization KV truncation (`72/99` cached tokens, `28` discarded, `f_keep = 0.720`; `2 passed, 1 strict xfail in 5.44s`) | Verified locally · ready for PR |
+| **`huggingface/trl`** [#7274](https://github.com/huggingface/trl/issues/7274) | `ed2a2497` | `+15` net production lines + `122` CPU unit test lines fixing `AsyncGRPOTrainer` & `AsyncDistillationTrainer` stale-dropped rollout resume cursor (`2 failed` → `10 passed in 6.41s`) | Verified locally · awaiting maintainer assignment (`pr_template_check.yml`) |
+| **`langchain-ai/langgraph`** [#8039](https://github.com/langchain-ai/langgraph/issues/8039) | `3e3dbd42` (`v1.2.24`) | `+147` line zero-sleep `InMemorySaver` sync+async persistence-ordering regression suite (`4 failed in 1.45s` on unmodified `HEAD` → `15 passed in 1.72s` with 2-line guard) | Verified locally · awaiting maintainer assignment (`require_issue_link.yml`) |
+| **`vllm-project/vllm`** [#27433](https://github.com/vllm-project/vllm/issues/27433) | `18936e9e` | Audited `tests/v1/determinism/` contract + built `benchmarks/batch_invariance_audit.py` for `VLLM_BATCH_INVARIANT=1` SM120 / Colab L4 runs | Audit complete · queued for off-peak Colab |
+
+---
+
+## 4. Zero-Install Interactive Browser Tools
+
+- **[KV-Cache, VRAM-Fit & Offload Ceiling Calculator](tools/index.html#vram-calc)** — Exact GQA/Hybrid-SSM KV bytes/token + host-RAM spill decode ceiling across `RTX 5080`, `L4`, `4090`, `5090`, `A100`, `G4`.
+- **[Coding-Agent Token-Budget & Compaction Simulator](tools/index.html#token-sim)** — Interactive `ctx-profiler` waste breakdown & monthly dollar savings estimator.
+- **[Prefix-Affinity KV Routing Estimator](tools/index.html#kv-route)** — Analytical cluster cache hit rate & TTFT reduction across `R` replicas (`p2InferRoute`).

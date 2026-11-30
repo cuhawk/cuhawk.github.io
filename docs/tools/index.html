@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zero-install browser calculators for Core AI systems engineering: KV-Cache & Consumer-GPU VRAM-Fit Calculator, Coding-Agent Token-Budget Simulator, and Prefix-Affinity Routing Estimator.">
+  <meta name="color-scheme" content="dark">
+  <title>Core AI Systems Calculators &amp; Tools · Soural D (sourald.com)</title>
+  <link rel="canonical" href="https://sourald.com/tools/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Soural D · Applied AI Systems Lab">
+  <meta property="og:title" content="Core AI Systems Calculators &amp; Interactive Tools · sourald.com">
+  <meta property="og:description" content="Client-side calculators for KV-cache VRAM fit &amp; MoE offload ceilings, coding-agent token waste &amp; compaction savings, and prefix-affinity LLM routing.">
+  <meta property="og:url" content="https://sourald.com/tools/">
+  <meta property="og:image" content="https://sourald.com/assets/og-card.png">
+  <link rel="stylesheet" href="tools.css">
+  <script defer src="tools.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="../">← sourald.com</a>
+      <span>
+        <a href="../notes/">Lab Notes</a> ·
+        <a href="../evidence/">Evidence &amp; PRs</a> ·
+        <a href="../demos/">Demos</a> ·
+        <strong>AI Tools</strong>
+      </span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Core AI Systems Tools</h1>
+    <p class="intro">Zero-install, deterministic calculators for inference hardware sizing, coding-agent token economics, and KV-cache routing. Everything runs 100% locally in your browser with explicit equations.</p>
+
+    <nav aria-label="Core AI calculators">
+      <a href="#vram-calc">1. KV-Cache &amp; VRAM-Fit Calculator</a>
+      <a href="#token-sim">2. Agent Token-Budget Simulator</a>
+      <a href="#kv-route">3. Prefix-Affinity Routing Estimator</a>
+    </nav>
+
+    <noscript><p>Enable JavaScript to use the interactive calculators.</p></noscript>
+
+    <!-- TOOL 1: KV-CACHE & VRAM-FIT CALCULATOR -->
+    <section id="vram-calc">
+      <h2>1. KV-Cache, Consumer-GPU VRAM-Fit &amp; Offload Ceiling Calculator</h2>
+      <p>Compute exact weight footprint, GQA/MLA KV-cache bytes per token, total VRAM residency, and theoretical memory-bandwidth decode ceiling—including the host-RAM offload cliff when a model spills past 16 GB VRAM.</p>
+
+      <div class="controls">
+        <label>Model Preset
+          <select id="vram-model">
+            <option value="qwen38_27b">Qwen3.8-27B (Hybrid SSM/Attn · 27B)</option>
+            <option value="deepseek_v4_flash">DeepSeek-V4-Flash (MoE · 16B total / 2.4B active)</option>
+            <option value="llama31_8b">Llama-3.1-8B (Dense GQA · 32L · 8 KV heads)</option>
+            <option value="gemma4_12b">Gemma-4-12B (Dense GQA · 48L · 8 KV heads)</option>
+            <option value="qwen25_14b">Qwen2.5-14B (Dense GQA · 48L · 8 KV heads)</option>
+            <option value="llama33_70b">Llama-3.3-70B (Dense GQA · 80L · 8 KV heads)</option>
+          </select>
+        </label>
+        <label>Target GPU
+          <select id="vram-gpu">
+            <option value="rtx5080_16">RTX 5080 Laptop (16 GB · 960 GB/s)</option>
+            <option value="l4_24">Colab NVIDIA L4 (24 GB · 300 GB/s)</option>
+            <option value="rtx4090_24">RTX 4090 (24 GB · 1008 GB/s)</option>
+            <option value="rtx5090_32">RTX 5090 (32 GB · 1792 GB/s)</option>
+            <option value="a100_40">Colab A100-40GB (40 GB · 1555 GB/s)</option>
+            <option value="a100_80">A100-80GB (80 GB · 2039 GB/s)</option>
+            <option value="g4_96">Colab G4 / RTX PRO 6000 (96 GB · 1792 GB/s)</option>
+          </select>
+        </label>
+        <label>Weight Quantization
+          <select id="vram-quant">
+            <option value="16.0">BF16 / FP16 (16.0 bpw)</option>
+            <option value="8.5">Q8_0 / FP8 (8.5 bpw)</option>
+            <option value="6.6">Q6_K (6.6 bpw)</option>
+            <option value="4.85" selected>Q4_K_M (~4.85 bpw)</option>
+            <option value="4.35">IQ4_XS-Turbo (~4.35 bpw)</option>
+            <option value="3.75">Q3_K_M (~3.75 bpw)</option>
+            <option value="2.65">IQ2_XS (~2.65 bpw)</option>
+          </select>
+        </label>
+        <label>KV Cache Precision
+          <select id="vram-kvq">
+            <option value="2" selected>FP16 (2 B/elem)</option>
+            <option value="1">Q8_0 / FP8 (1 B/elem)</option>
+            <option value="0.5">Q4_0 (0.5 B/elem)</option>
+          </select>
+        </label>
+        <label>Context Length: <strong id="vram-ctx-label">32,768</strong>
+          <input type="range" id="vram-ctx" min="4096" max="131072" step="4096" value="32768">
+        </label>
+        <label>Concurrent Slots
+          <input type="number" id="vram-slots" min="1" max="16" value="1">
+        </label>
+        <label>Host RAM BW (GB/s)
+          <input type="number" id="vram-rambw" min="20" max="400" step="10" value="60">
+        </label>
+      </div>
+
+      <div class="bar-wrap" aria-label="VRAM allocation breakdown">
+        <div class="bar-header">
+          <span id="vram-verdict" class="badge">Calculating…</span>
+          <span id="vram-totals" class="tabular"></span>
+        </div>
+        <div class="stack-bar" id="vram-bar"></div>
+        <div class="legend">
+          <span><i class="sw sw-w"></i>Weights</span>
+          <span><i class="sw sw-kv"></i>KV Cache</span>
+          <span><i class="sw sw-oh"></i>CUDA / Workspace Overhead</span>
+          <span><i class="sw sw-spill"></i>Host RAM Spill</span>
+        </div>
+      </div>
+
+      <div class="metrics" id="vram-cards"></div>
+      <div class="detail" id="vram-formula"></div>
+      <p class="source">Backed by live RTX 5080 offload benchmarks in <a href="../notes/">Lab Notes</a> · <a href="https://github.com/cuhawk/p2InferRoute">p2InferRoute ↗</a></p>
+    </section>
+
+    <!-- TOOL 2: CODING-AGENT TOKEN-BUDGET & COMPACTION SIMULATOR -->
+    <section id="token-sim">
+      <h2>2. Coding-Agent Token-Budget &amp; Compaction Simulator</h2>
+      <p>Model how multi-turn coding sessions burn context tokens across file re-reads, oversized tool dumps, <code>&lt;think&gt;</code> history replay, and MCP schemas—and estimate exact token and dollar savings before running compaction.</p>
+
+      <div class="controls">
+        <label>Session Preset
+          <select id="tok-preset">
+            <option value="claude_debug">Claude Code · 38-Turn FastAPI Debug</option>
+            <option value="codex_refactor">Codex · 32-Turn TypeScript Refactor</option>
+            <option value="mcp_heavy">MCP-Heavy · 40 Tool Schemas Loaded</option>
+            <option value="think_loop">Local Reasoning · &lt;think&gt; Replay Loop</option>
+          </select>
+        </label>
+        <label>Pricing Profile ($ / 1M Input Tokens)
+          <select id="tok-price">
+            <option value="3.00" selected>Frontier Sonnet-Class ($3.00 / 1M)</option>
+            <option value="15.00">Frontier Opus-Class ($15.00 / 1M)</option>
+            <option value="1.25">Mid-Tier API ($1.25 / 1M)</option>
+            <option value="0.00">Local RTX 5080 ($0.00 API)</option>
+          </select>
+        </label>
+        <label>Sessions / Month
+          <input type="number" id="tok-sessions" min="1" max="1000" value="100">
+        </label>
+      </div>
+
+      <fieldset>
+        <legend>Compaction &amp; Pruning Policies</legend>
+        <label class="check"><input type="checkbox" id="pol-reread" checked> Dedup repeated file reads (-85% file_rereads)</label>
+        <label class="check"><input type="checkbox" id="pol-tool" checked> Cap verbose tool dumps at 2K tokens (-75% tool_output_bloat)</label>
+        <label class="check"><input type="checkbox" id="pol-think" checked> Strip prior &lt;think&gt; replay (-95% reasoning_think_replay)</label>
+        <label class="check"><input type="checkbox" id="pol-mcp" checked> Lazy-load MCP schemas via BM25 (-80% system_and_tool_schemas)</label>
+      </fieldset>
+
+      <div class="bar-wrap">
+        <div class="bar-header">
+          <span><strong>Before Compaction</strong></span>
+          <span id="tok-before-total" class="tabular"></span>
+        </div>
+        <div class="stack-bar" id="tok-bar-before"></div>
+        <div class="bar-header" style="margin-top:.65rem;">
+          <span><strong>After Selected Policies</strong></span>
+          <span id="tok-after-total" class="tabular"></span>
+        </div>
+        <div class="stack-bar" id="tok-bar-after"></div>
+        <div class="legend">
+          <span><i class="sw sw-rr"></i>File Re-Reads</span>
+          <span><i class="sw sw-tb"></i>Tool Bloat</span>
+          <span><i class="sw sw-th"></i>&lt;think&gt; Replay</span>
+          <span><i class="sw sw-sc"></i>System/MCP Schemas</span>
+          <span><i class="sw sw-hi"></i>History Replay</span>
+          <span><i class="sw sw-uw"></i>Useful New Work</span>
+        </div>
+      </div>
+
+      <div class="metrics" id="tok-cards"></div>
+      <p class="source">Run on your own real Claude Code / Codex / Cline logs with <a href="https://github.com/cuhawk/ctx-profiler">ctx-profiler ↗</a> (`uvx ctx-profiler analyze ...`)</p>
+    </section>
+
+    <!-- TOOL 3: PREFIX-AFFINITY ROUTING ESTIMATOR -->
+    <section id="kv-route">
+      <h2>3. Prefix-Affinity vs. Round-Robin KV Routing Estimator</h2>
+      <p>Quantify why routing multi-turn agent requests by prefix hash beats round-robin across <code>R</code> inference replicas: each replica only caches <code>W / R</code> distinct prefixes instead of thrashing across all <code>W</code>.</p>
+
+      <div class="controls">
+        <label>Distinct Prefixes (W): <strong id="kvr-w-lbl">40</strong>
+          <input type="range" id="kvr-w" min="8" max="200" step="4" value="40">
+        </label>
+        <label>Cache Slots / Replica (C): <strong id="kvr-c-lbl">16</strong>
+          <input type="range" id="kvr-c" min="4" max="100" step="2" value="16">
+        </label>
+        <label>Replicas (R)
+          <input type="number" id="kvr-r" min="2" max="16" value="2">
+        </label>
+        <label>Cold Prefill TTFT (ms)
+          <input type="number" id="kvr-cold" min="50" max="10000" step="50" value="2400">
+        </label>
+        <label>Warm Cache TTFT (ms)
+          <input type="number" id="kvr-warm" min="10" max="2000" step="10" value="180">
+        </label>
+      </div>
+
+      <div class="metrics" id="kvr-cards"></div>
+      <div class="detail" id="kvr-formula"></div>
+      <p class="source">Implemented &amp; benchmarked in <a href="https://github.com/cuhawk/p2InferRoute">p2InferRoute (`kvroute-bench`) ↗</a></p>
+    </section>
+  </main>
+</body>
+</html>

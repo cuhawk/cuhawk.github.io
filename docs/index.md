@@ -5,10 +5,25 @@ Go · Python · TypeScript · Kubernetes / Cilium / SPIFFE · OAuth 2.1 · MCP S
 
 > **Verified Credentials & Track Record:** `OSCP` · `OSEP` · `CRTE` · `Synack Red Team (SRT L4)` · `#3 All-Time Netlify (HackerOne)` · `MSc Computer Science (Swansea University, UK)`
 
-[Launch Interactive Browser Demos](demos/index.html){ .md-button .md-button--primary }
-[Read Engineering Case Studies](writing/index.md){ .md-button }
+[Read AI Systems Lab Notes](notes/index.md){ .md-button .md-button--primary }
+[Launch Core AI Calculators](tools/index.html){ .md-button }
+[Evidence & Reproductions](evidence.md){ .md-button }
+[Interactive Demos](demos/index.html){ .md-button }
 [GitHub (`cuhawk`)](https://github.com/cuhawk){ .md-button }
+[RSS Feed](feed.xml){ .md-button }
 [Contact: `soural@sourald.com`](mailto:soural@sourald.com){ .md-button }
+
+---
+
+## Applied AI Systems Lab (Reproducible Core AI Research)
+
+Alongside security engineering, I run an independent **Applied AI Systems Lab** focused on consumer-GPU inference economics, coding-agent context profiling, durable agent execution, GRPO/RLVR post-training, and evaluation integrity. Every note ships raw CSVs, exact commit hashes, one-command reproductions, and an explicit *"What I'd Distrust"* audit.
+
+- **[Lab Note 1: RTX 5080 16 GB Offload Cliff & `llama.cpp` KV Audit](notes/rtx5080-27b-offload-cliff-and-kv-audit.md)** — Live `Qwen3.8-27B` sweep (`-62.0%` decode collapse when spilling just 8 layers) + `<think>` reinjection penalty (`6.7×` re-evaluated tokens/turn).
+- **[Lab Note 2: Coding-Agent Context Waste (`ctx-profiler`)](notes/coding-agent-context-waste-ctx-profiler.md)** — Exact MECE attribution across `8.5M` multi-agent tokens (`56.84%` avoidable waste, `-61.65%` under compaction).
+- **[Lab Note 3: 240-Kill `SIGKILL` Agent Chaos & Hierarchical RAG](notes/agent-chaos-and-doc-hierarchy-rag.md)** — `160` naive vs `80` uncoordinated vs `0` WAL-journal duplicate side effects, plus `0.5208 → 1.0000` Recall@5 document-hierarchy ablation.
+- **[Interactive Core AI Tools](tools/index.html)** — Zero-install KV-Cache & VRAM-Fit Calculator, Coding-Agent Token-Budget Simulator, and Prefix-Affinity Routing Estimator.
+- **[`grpo-16gb`](https://github.com/cuhawk/grpo-16gb)** — Reproducible 16 GB / Colab GRPO & RLVR post-training toolkit with deterministic verifiers, 3-seed bootstrap CIs, and honest failure-seed reporting.
 
 ---
 

@@ -59,12 +59,22 @@ extra:
     - icon: fontawesome/solid/shield-halved
       link: https://hackerone.com/cuhawk
       name: HackerOne (#3 All-Time Netlify)
+    - icon: fontawesome/solid/rss
+      link: https://sourald.com/feed.xml
+      name: RSS Feed (Lab Notes)
     - icon: fontawesome/solid/envelope
       link: mailto:soural@sourald.com
       name: Email (soural@sourald.com)
 
 nav:
   - Home: index.md
+  - Lab Notes:
+    - All Lab Notes (RSS): notes/index.md
+    - RTX 5080 27B Offload Cliff & KV Audit: notes/rtx5080-27b-offload-cliff-and-kv-audit.md
+    - Coding-Agent Context Waste (ctx-profiler): notes/coding-agent-context-waste-ctx-profiler.md
+    - SIGKILL Agent Chaos & Hierarchical RAG: notes/agent-chaos-and-doc-hierarchy-rag.md
+  - AI Tools: tools/index.html
+  - Evidence: evidence.md
   - Interactive Demos: demos/index.html
   - Case Studies:
     - Overview: writing/index.md
