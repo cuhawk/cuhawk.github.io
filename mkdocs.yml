@@ -7,6 +7,7 @@ repo_name: github.com/cuhawk
 
 theme:
   name: material
+  custom_dir: overrides
   features:
     - navigation.tabs
     - navigation.top
