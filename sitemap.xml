@@ -5,6 +5,10 @@
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>
+         <loc>https://sourald.com/evidence/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
          <loc>https://sourald.com/certifications/crte/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
@@ -34,6 +38,22 @@
     </url>
     <url>
          <loc>https://sourald.com/local-ai/qwen38-27b-16gb/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://sourald.com/notes/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://sourald.com/notes/agent-chaos-and-doc-hierarchy-rag/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://sourald.com/notes/coding-agent-context-waste-ctx-profiler/</loc>
+         <lastmod>2026-11-30</lastmod>
+    </url>
+    <url>
+         <loc>https://sourald.com/notes/rtx5080-27b-offload-cliff-and-kv-audit/</loc>
          <lastmod>2026-11-30</lastmod>
     </url>
     <url>

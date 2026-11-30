@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Soural D · Applied AI Systems Lab</title>
+    <link>https://sourald.com/notes/</link>
+    <description>Reproducible Core AI systems experiments across consumer-GPU LLM inference, coding-agent context economics, durable execution, GRPO/RLVR post-training, and retrieval evaluation.</description>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 30 Nov 2026 10:45:00 GMT</lastBuildDate>
+    <atom:link href="https://sourald.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The 8-Layer Offload Cliff on 16 GB VRAM &amp; Multi-Turn KV-Cache Drift in llama.cpp</title>
+      <link>https://sourald.com/notes/rtx5080-27b-offload-cliff-and-kv-audit/</link>
+      <guid>https://sourald.com/notes/rtx5080-27b-offload-cliff-and-kv-audit/</guid>
+      <pubDate>Mon, 30 Nov 2026 10:40:00 GMT</pubDate>
+      <description>Live RTX 5080 16 GB offload sweep of Qwen3.8-27B on llama.cpp b12167: spilling 8 of 64 layers cuts decode speed by -62.0% (33.67 to 12.78 tok/s), while reinjecting &lt;think&gt; blocks forces 6.7x more tokens to be re-evaluated per turn.</description>
+    </item>
+    <item>
+      <title>Where Did 56.8% of Your Coding-Agent Tokens Go? Profiling 8.5M Multi-Agent Tokens</title>
+      <link>https://sourald.com/notes/coding-agent-context-waste-ctx-profiler/</link>
+      <guid>https://sourald.com/notes/coding-agent-context-waste-ctx-profiler/</guid>
+      <pubDate>Mon, 30 Nov 2026 10:30:00 GMT</pubDate>
+      <description>Exact MECE token attribution across 182 turns (8.5M tokens) from Claude Code, Codex, Cline, OpenClaw, and OpenAI traces using ctx-profiler: 56.84% pure avoidable waste and -61.65% reduction under combined compaction policies.</description>
+    </item>
+    <item>
+      <title>Killing Agents with SIGKILL (240 Trials) &amp; Why Flat Markdown Breaks Hierarchical RAG</title>
+      <link>https://sourald.com/notes/agent-chaos-and-doc-hierarchy-rag/</link>
+      <guid>https://sourald.com/notes/agent-chaos-and-doc-hierarchy-rag/</guid>
+      <pubDate>Mon, 30 Nov 2026 10:20:00 GMT</pubDate>
+      <description>240 real OS process kills across 4 crash boundaries (160 naive dups vs 80 uncoordinated dups vs 0 Harness3 WAL dups), 4-way document-hierarchy RAG ablation (0.5208 to 1.0000 Recall@5), and denominator-integrity auditing.</description>
+    </item>
+    <item>
+      <title>Deterministic AI Agent Reliability &amp; Prefix-Affinity LLM Routing</title>
+      <link>https://sourald.com/writing/deterministic-agent-evals-and-kv-routing/</link>
+      <guid>https://sourald.com/writing/deterministic-agent-evals-and-kv-routing/</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate>
+      <description>Ordinal-keyed fault injection, Rogan-Gladen calibration, UK AISI Inspect AI export, SQLite crash-replay checkpoints, and prefix-affinity SSE routing on live llama.cpp replicas.</description>
+    </item>
+  </channel>
+</rss>
