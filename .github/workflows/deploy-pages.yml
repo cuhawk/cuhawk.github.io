@@ -1,0 +1,37 @@
+name: Deploy sourald.com (MkDocs -> gh-pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install MkDocs Material
+        run: pip install "mkdocs>=1.6,<2" "mkdocs-material>=9.5,<10"
+      - name: Build site and preserve CNAME + security.txt
+        run: |
+          mkdocs build --site-dir site
+          cp docs/CNAME site/CNAME
+          touch site/.nojekyll
+          mkdir -p site/.well-known
+          cp docs/.well-known/security.txt site/.well-known/security.txt
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
+          cname: sourald.com
+          keep_files: false

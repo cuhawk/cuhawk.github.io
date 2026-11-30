@@ -1,49 +1,92 @@
-# Reconstructed 2026-08-31 from the published gh-pages output, which was the only
-# surviving copy of this site. Theme values below are read back from the built HTML
-# (mkdocs 1.6.0 / mkdocs-material 9.5.27, blue-grey + indigo, palette toggle, tabs).
-site_name: Cuhawk's Blog
-site_url: https://cuhawk.github.io/
+site_name: Soural D · AI & Offensive Security
+site_url: https://sourald.com/
+site_description: AI Security, Agentic Infrastructure, Application Security & Offensive Security Engineering by Soural D (cuhawk). Live demos, benchmarked open-source systems, and technical writeups.
+site_author: Soural D
+repo_url: https://github.com/cuhawk
+repo_name: github.com/cuhawk
 
 theme:
   name: material
   features:
     - navigation.tabs
     - navigation.top
+    - navigation.sections
     - search.suggest
     - search.highlight
     - content.code.copy
   palette:
-    - scheme: default
-      primary: blue grey
-      accent: indigo
-      toggle:
-        icon: material/brightness-7
-        name: Switch to dark mode
     - scheme: slate
       primary: blue grey
       accent: indigo
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
+    - scheme: default
+      primary: blue grey
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
 
 markdown_extensions:
   - admonition
   - attr_list
+  - md_in_html
   - tables
   - toc:
       permalink: true
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.highlight:
       anchor_linenums: true
 
 plugins:
   - search
 
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/cuhawk
+      name: GitHub (cuhawk)
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/souralcuhawk/
+      name: LinkedIn (Soural Dandothi)
+    - icon: fontawesome/solid/shield-halved
+      link: https://hackerone.com/cuhawk
+      name: HackerOne (#3 All-Time Netlify)
+    - icon: fontawesome/solid/envelope
+      link: mailto:soural@sourald.com
+      name: Email (soural@sourald.com)
+
 nav:
   - Home: index.md
   - Interactive Demos: demos/index.html
-  - Programming:
+  - Case Studies:
+    - Overview: writing/index.md
+    - Zero-Trust MCP Gateways & Sandboxing: writing/mcp-zero-trust-sandboxing.md
+    - OAuth 2.1 + PostgreSQL FORCE RLS at 4.3k req/s: writing/oauth21-postgres-force-rls.md
+    - Deterministic Agent Evals & Prefix-Affinity Routing: writing/deterministic-agent-evals-and-kv-routing.md
+  - Local AI:
+    - Home: local-ai/index.md
+    - DeepSeek-V4-Flash at 14 tok/s: local-ai/deepseek-v4-flash.md
+    - Qwen3.8-27B at 127k context: local-ai/qwen38-27b-16gb.md
+    - Lipsync on a moving face: local-ai/lipsync-on-a-moving-face.md
+  - Pentesting:
+    - Home: pentesting/index.md
+    - Evasion: pentesting/Evasion.md
+    - Linux AD: pentesting/linux.md
+    - Relaying: pentesting/relaying.md
+    - Cobalt Strike: pentesting/cobalt.md
+  - Certifications:
+    - OSCP: certifications/oscp.md
+    - OSEP: certifications/osep.md
+    - CRTE: certifications/crte.md
+    - HTB ProLabs: certifications/prolabs.md
+  - Archive:
     - DSA: programming/index.md
     - DFS vs BFS: programming/DSA.md
     - C++ Functions: programming/func.md
@@ -58,19 +101,3 @@ nav:
     - Booking API: programming/Booking API C#.md
     - Game Server: programming/GameServer.md
     - 'Milk Storage C#': programming/Milk App c#.md
-  - Pentesting:
-    - Home: pentesting/index.md
-    - Evasion: pentesting/Evasion.md
-    - Linux AD: pentesting/linux.md
-    - Relaying: pentesting/relaying.md
-    - Cobalt Strike: pentesting/cobalt.md
-  - Certifications:
-    - OSCP: certifications/oscp.md
-    - OSEP: certifications/osep.md
-    - CRTE: certifications/crte.md
-    - HTB ProLabs: certifications/prolabs.md
-  - Local AI:
-    - Home: local-ai/index.md
-    - DeepSeek-V4-Flash at 14 tok/s: local-ai/deepseek-v4-flash.md
-    - Qwen3.8-27B at 127k context: local-ai/qwen38-27b-16gb.md
-    - Lipsync on a moving face: local-ai/lipsync-on-a-moving-face.md
