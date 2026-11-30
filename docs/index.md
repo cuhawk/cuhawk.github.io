@@ -70,6 +70,8 @@ I break enterprise web, cloud, and AI systems offensively—and build the determ
 * **Email:** [soural@sourald.com](mailto:soural@sourald.com)
 * **Security Policy:** [`/.well-known/security.txt`](https://sourald.com/.well-known/security.txt)
 * **GitHub:** <a rel="me" href="https://github.com/cuhawk">github.com/cuhawk</a>
+* **X (Twitter):** <a rel="me" href="https://x.com/DandothiSoural">@DandothiSoural</a>
+* **Hugging Face:** <a rel="me" href="https://huggingface.co/cuhawk17">huggingface.co/cuhawk17</a> · [Core AI Systems Benchmarks Dataset](https://huggingface.co/datasets/cuhawk17/core-ai-systems-benchmarks)
 * **LinkedIn:** <a rel="me" href="https://www.linkedin.com/in/souralcuhawk/">linkedin.com/in/souralcuhawk</a>
 * **HackerOne:** <a rel="me" href="https://hackerone.com/cuhawk">hackerone.com/cuhawk</a> (Netlify Hall of Fame #3 All-Time)
 * **Bugcrowd:** <a rel="me" href="https://bugcrowd.com/Cuhawk">bugcrowd.com/Cuhawk</a> · **Hack The Box:** [Profile](https://app.hackthebox.eu/profile/542571)

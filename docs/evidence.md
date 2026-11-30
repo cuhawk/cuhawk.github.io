@@ -3,6 +3,7 @@
 A single verification ledger linking every public Core AI benchmark, interactive tool, passing test suite, and upstream open-source reproduction/patch maintained by **Soural D (`cuhawk`)**.
 
 - **Lab Notes & RSS:** [All Lab Notes](notes/index.md) · [`feed.xml`](feed.xml)
+- **Hugging Face Dataset:** [`cuhawk17/core-ai-systems-benchmarks`](https://huggingface.co/datasets/cuhawk17/core-ai-systems-benchmarks)
 - **Zero-Install Calculators:** [Core AI Systems Tools](tools/index.html)
 
 ---

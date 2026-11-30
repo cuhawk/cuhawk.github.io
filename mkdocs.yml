@@ -53,6 +53,12 @@ extra:
     - icon: fontawesome/brands/github
       link: https://github.com/cuhawk
       name: GitHub (cuhawk)
+    - icon: fontawesome/brands/x-twitter
+      link: https://x.com/DandothiSoural
+      name: X (@DandothiSoural)
+    - icon: fontawesome/solid/database
+      link: https://huggingface.co/datasets/cuhawk17/core-ai-systems-benchmarks
+      name: Hugging Face (cuhawk17)
     - icon: fontawesome/brands/linkedin
       link: https://www.linkedin.com/in/souralcuhawk/
       name: LinkedIn (Soural Dandothi)
