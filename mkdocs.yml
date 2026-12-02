@@ -76,6 +76,7 @@ nav:
   - Home: index.md
   - Lab Notes:
     - All Lab Notes (RSS): notes/index.md
+    - GRPO 16 GB VRAM Ceilings & Reward-Gaming Audit: notes/grpo-16gb-vram-ceilings-and-reward-gaming.md
     - RTX 5080 27B Offload Cliff & KV Audit: notes/rtx5080-27b-offload-cliff-and-kv-audit.md
     - Coding-Agent Context Waste (ctx-profiler): notes/coding-agent-context-waste-ctx-profiler.md
     - SIGKILL Agent Chaos & Hierarchical RAG: notes/agent-chaos-and-doc-hierarchy-rag.md
