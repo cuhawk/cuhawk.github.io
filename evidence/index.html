@@ -600,6 +600,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../notes/grpo-16gb-vram-ceilings-and-reward-gaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GRPO 16 GB VRAM Ceilings & Reward-Gaming Audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../notes/rtx5080-27b-offload-cliff-and-kv-audit/" class="md-nav__link">
         
   
@@ -785,6 +813,23 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="1. Public Core AI Repositories &amp; Verified Test Suites">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2026-12-02-verification-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-12-02 verification note
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2054,6 +2099,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="1. Public Core AI Repositories &amp; Verified Test Suites">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2026-12-02-verification-note" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2026-12-02 verification note
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2129,9 +2191,9 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;"><strong><a href="https://github.com/cuhawk/ctx-profiler"><code>cuhawk/ctx-profiler</code></a></strong> (<code>v0.1.0</code>)</td>
-<td style="text-align: left;">Multi-agent coding-session token profiler, compaction simulator, stdio MCP server &amp; agent skill</td>
-<td style="text-align: left;"><strong><code>48</code> pytest passed</strong> · exact MECE integer token-sum invariant</td>
+<td style="text-align: left;"><strong><a href="https://github.com/cuhawk/ctx-profiler"><code>cuhawk/ctx-profiler</code></a></strong> (<code>v0.1.1</code>)</td>
+<td style="text-align: left;">Multi-agent coding-session token profiler, <code>gemini-cli</code> parser, compaction simulator, stdio MCP server &amp; agent skill</td>
+<td style="text-align: left;"><strong><code>58</code> pytest in suite</strong> · exact MECE integer token-sum invariant</td>
 <td style="text-align: left;"><code>8,501,429</code> tokens / <code>182</code> turns (<code>56.84%</code> avoidable waste; <code>-61.65%</code> under <code>combined-all</code>) · <a href="https://github.com/cuhawk/ctx-profiler/blob/main/benchmarks/context_waste_report.csv"><code>context_waste_report.csv</code></a></td>
 </tr>
 <tr>
@@ -2161,11 +2223,13 @@
 <tr>
 <td style="text-align: left;"><strong><a href="https://github.com/cuhawk/grpo-16gb"><code>cuhawk/grpo-16gb</code></a></strong> (<code>v0.1.0</code>)</td>
 <td style="text-align: left;">Reproducible 16 GB / Colab GRPO &amp; RLVR post-training harness with deterministic verifiers &amp; 3-seed CIs</td>
-<td style="text-align: left;"><strong><code>24</code> pytest passed</strong> · <code>0</code> ruff</td>
-<td style="text-align: left;">Zero-leakage <code>200</code>/<code>60</code> train/eval splits, Schulman $k_3$ KL, 1,000-sample bootstrap CIs, analytical + probed VRAM table (<code>1.5B–27B</code>, <code>G=4,8</code>)</td>
+<td style="text-align: left;"><strong><code>34</code> pytest in suite</strong> · <code>0</code> ruff</td>
+<td style="text-align: left;"><a href="../notes/grpo-16gb-vram-ceilings-and-reward-gaming/">GRPO 16 GB audit</a>: <a href="https://github.com/cuhawk/grpo-16gb/blob/main/benchmarks/grpo_audit_summary.json">summary JSON</a> + <a href="https://github.com/cuhawk/grpo-16gb/blob/main/benchmarks/grpo_vram_ceiling_sweep.csv">VRAM</a>, <a href="https://github.com/cuhawk/grpo-16gb/blob/main/benchmarks/rlvr_kl_stability_3seed.csv">KL</a>, and <a href="https://github.com/cuhawk/grpo-16gb/blob/main/benchmarks/rlvr_reward_gaming_audit.csv">verifier</a> CSVs</td>
 </tr>
 </tbody>
 </table>
+<h3 id="2026-12-02-verification-note">2026-12-02 verification note<a class="headerlink" href="#2026-12-02-verification-note" title="Permanent link">&para;</a></h3>
+<p>At <code>grpo-16gb</code> commit <code>671afc377a5a</code>, the checked-in audit summary and CSVs agree on <strong>30 analytical VRAM rows</strong> (<code>21/30</code> estimated fits for the 16 GB RTX 5080; <code>27/30</code> for the 24 GB L4), <strong>24 finite CPU three-arm Schulman $k_3$ rows</strong> across seeds <code>42/137/2026</code>, and <strong>5 accepted adversaries out of 9</strong> fixed reward-gaming probes. The suite collects <code>34</code> pytest cases. These audit numbers are analytical or CPU simulation results; <a href="../notes/grpo-16gb-vram-ceilings-and-reward-gaming/">Lab Note 4</a> records the live-GPU and verifier limits. <code>ctx-profiler</code> is listed at <code>v0.1.1</code> with its <code>gemini-cli</code> parser and <code>58</code> pytest cases.</p>
 <hr />
 <h2 id="2-live-hardware-experiments-reproducible-raw-data">2. Live Hardware Experiments (Reproducible Raw Data)<a class="headerlink" href="#2-live-hardware-experiments-reproducible-raw-data" title="Permanent link">&para;</a></h2>
 <table>

@@ -605,6 +605,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../grpo-16gb-vram-ceilings-and-reward-gaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GRPO 16 GB VRAM Ceilings & Reward-Gaming Audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../rtx5080-27b-offload-cliff-and-kv-audit/" class="md-nav__link">
         
   
@@ -2193,7 +2221,7 @@
 
 
 <h1 id="where-did-568-of-your-coding-agent-tokens-go-profiling-85m-multi-agent-tokens">Where Did 56.8% of Your Coding-Agent Tokens Go? Profiling 8.5M Multi-Agent Tokens<a class="headerlink" href="#where-did-568-of-your-coding-agent-tokens-go-profiling-85m-multi-agent-tokens" title="Permanent link">&para;</a></h1>
-<p><strong>Published:</strong> <code>2026-11-30</code> · <strong>Repository:</strong> <a href="https://github.com/cuhawk/ctx-profiler"><code>cuhawk/ctx-profiler</code></a> (<code>v0.1.0</code>, <code>48/48</code> pytest passing) · <strong>Raw CSV:</strong> <a href="https://github.com/cuhawk/ctx-profiler/blob/main/benchmarks/context_waste_report.csv"><code>context_waste_report.csv</code></a></p>
+<p><strong>Published:</strong> <code>2026-11-30</code> · <strong>Repository:</strong> <a href="https://github.com/cuhawk/ctx-profiler"><code>cuhawk/ctx-profiler</code></a> (<code>v0.1.1</code>, <code>58</code> pytest in suite, including the <code>gemini-cli</code> parser) · <strong>Raw CSV:</strong> <a href="https://github.com/cuhawk/ctx-profiler/blob/main/benchmarks/context_waste_report.csv"><code>context_waste_report.csv</code></a></p>
 <hr />
 <h2 id="claim">Claim<a class="headerlink" href="#claim" title="Permanent link">&para;</a></h2>
 <p>Across <strong>182 turns (<code>8,501,429</code> total tokens)</strong> spanning 6 realistic multi-turn coding-agent sessions (<code>Claude Code</code>, <code>OpenAI Codex</code>, <code>Cline</code>, <code>OpenClaw</code>, and generic OpenAI traces), <strong>only <code>2.28%</code> (<code>193,474</code> tokens) is useful new work</strong>—while <strong><code>56.84%</code> (<code>4,832,321</code> tokens) is pure avoidable waste</strong> (<code>27.47%</code> repeated file re-reads, <code>21.57%</code> oversized tool dumps, <code>7.81%</code> <code>&lt;think&gt;</code> history replay). Applying deterministic compaction policies cuts total token consumption by <strong><code>-61.65%</code></strong> (<code>$36.38</code> saved per 100 Sonnet-class sessions).</p>

@@ -700,6 +700,34 @@
   
   
     <li class="md-nav__item">
+      <a href="notes/grpo-16gb-vram-ceilings-and-reward-gaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GRPO 16 GB VRAM Ceilings & Reward-Gaming Audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="notes/rtx5080-27b-offload-cliff-and-kv-audit/" class="md-nav__link">
         
   
@@ -2149,8 +2177,10 @@ Go · Python · TypeScript · Kubernetes / Cilium / SPIFFE · OAuth 2.1 · MCP S
 <li><strong><a href="notes/rtx5080-27b-offload-cliff-and-kv-audit/">Lab Note 1: RTX 5080 16 GB Offload Cliff &amp; <code>llama.cpp</code> KV Audit</a></strong> — Live <code>Qwen3.8-27B</code> sweep (<code>-62.0%</code> decode collapse when spilling just 8 layers) + <code>&lt;think&gt;</code> reinjection penalty (<code>6.7×</code> re-evaluated tokens/turn).</li>
 <li><strong><a href="notes/coding-agent-context-waste-ctx-profiler/">Lab Note 2: Coding-Agent Context Waste (<code>ctx-profiler</code>)</a></strong> — Exact MECE attribution across <code>8.5M</code> multi-agent tokens (<code>56.84%</code> avoidable waste, <code>-61.65%</code> under compaction).</li>
 <li><strong><a href="notes/agent-chaos-and-doc-hierarchy-rag/">Lab Note 3: 240-Kill <code>SIGKILL</code> Agent Chaos &amp; Hierarchical RAG</a></strong> — <code>160</code> naive vs <code>80</code> uncoordinated vs <code>0</code> WAL-journal duplicate side effects, plus <code>0.5208 → 1.0000</code> Recall@5 document-hierarchy ablation.</li>
+<li><strong><a href="notes/grpo-16gb-vram-ceilings-and-reward-gaming/">Lab Note 4: GRPO 16 GB VRAM Ceilings &amp; RLVR Reward-Gaming Audit</a></strong> — 30-row analytical RTX 5080/L4 ceiling sweep (<code>21/30</code> vs <code>27/30</code> fit), CPU 3-seed k3 KL stability, and <code>5/9</code> accepted adversarial verifier probes.</li>
 <li><strong><a href="tools/">Interactive Core AI Tools</a></strong> — Zero-install KV-Cache &amp; VRAM-Fit Calculator, Coding-Agent Token-Budget Simulator, and Prefix-Affinity Routing Estimator.</li>
-<li><strong><a href="https://github.com/cuhawk/grpo-16gb"><code>grpo-16gb</code></a></strong> — Reproducible 16 GB / Colab GRPO &amp; RLVR post-training toolkit with deterministic verifiers, 3-seed bootstrap CIs, and honest failure-seed reporting.</li>
+<li><strong><a href="https://github.com/cuhawk/grpo-16gb"><code>grpo-16gb</code></a></strong> — Reproducible 16 GB / Colab GRPO &amp; RLVR toolkit (<code>34</code> pytest in suite) with the <a href="notes/grpo-16gb-vram-ceilings-and-reward-gaming/">GRPO 16 GB audit</a>, deterministic verifiers, and 3-seed bootstrap CIs.</li>
+<li><strong><a href="https://github.com/cuhawk/ctx-profiler"><code>ctx-profiler</code> v0.1.1</a></strong> — <code>58</code> pytest in suite, including the <code>gemini-cli</code> parser; <a href="notes/coding-agent-context-waste-ctx-profiler/">Lab Note 2</a> profiles <code>8.5M</code> coding-agent tokens.</li>
 </ul>
 <hr />
 <h2 id="30-second-proof-snapshot">30-Second Proof Snapshot<a class="headerlink" href="#30-second-proof-snapshot" title="Permanent link">&para;</a></h2>
