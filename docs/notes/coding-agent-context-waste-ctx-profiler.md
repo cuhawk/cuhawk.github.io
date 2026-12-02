@@ -1,6 +1,6 @@
 # Where Did 56.8% of Your Coding-Agent Tokens Go? Profiling 8.5M Multi-Agent Tokens
 
-**Published:** `2026-11-30` · **Repository:** [`cuhawk/ctx-profiler`](https://github.com/cuhawk/ctx-profiler) (`v0.1.0`, `48/48` pytest passing) · **Raw CSV:** [`context_waste_report.csv`](https://github.com/cuhawk/ctx-profiler/blob/main/benchmarks/context_waste_report.csv)
+**Published:** `2026-11-30` · **Repository:** [`cuhawk/ctx-profiler`](https://github.com/cuhawk/ctx-profiler) (`v0.1.1`, `58` pytest in suite, including the `gemini-cli` parser) · **Raw CSV:** [`context_waste_report.csv`](https://github.com/cuhawk/ctx-profiler/blob/main/benchmarks/context_waste_report.csv)
 
 ---
 

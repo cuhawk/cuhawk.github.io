@@ -8,7 +8,16 @@ Reproducible experiments across **consumer-GPU LLM inference**, **coding-agent c
 
 ---
 
-## Latest Lab Notes (November 2026)
+## December 2026
+
+### 4. [GRPO on 16 GB: Analytical VRAM Ceilings, KL Stability, and Five RLVR Reward-Gaming Leaks](grpo-16gb-vram-ceilings-and-reward-gaming.md)
+**Date:** `2026-12-02` · **Repo:** [grpo-16gb](https://github.com/cuhawk/grpo-16gb) · **Audit:** [summary and three raw CSVs](https://github.com/cuhawk/grpo-16gb/tree/main/benchmarks)
+
+Across 30 analytical NF4 configurations, `21/30` fit the RTX 5080's `15.2 GB` usable limit and `27/30` fit the L4's `22.8 GB` limit. The CPU three-arm KL sweep stayed finite in `24/24` runs, while deterministic RLVR verifiers accepted **`5/9`** crafted adversaries.
+
+---
+
+## November 2026
 
 ### 1. [The 8-Layer Offload Cliff on 16 GB VRAM & Multi-Turn KV-Cache Drift in `llama.cpp`](rtx5080-27b-offload-cliff-and-kv-audit.md)
 **Date:** `2026-11-30` · **Hardware:** `NVIDIA RTX 5080 Laptop 16 GB (sm_120)` · **Engine:** `llama.cpp b12167 (240d68fcf)` · **Repo:** [p2InferRoute](https://github.com/cuhawk/p2InferRoute)  
