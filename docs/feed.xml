@@ -5,8 +5,15 @@
     <link>https://sourald.com/notes/</link>
     <description>Reproducible Core AI systems experiments across consumer-GPU LLM inference, coding-agent context economics, durable execution, GRPO/RLVR post-training, and retrieval evaluation.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 02 Dec 2026 18:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 05:32:35 GMT</lastBuildDate>
     <atom:link href="https://sourald.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Hardening AI Agent Permission Fences, Shell Escaping &amp; MCP Tool Pinning</title>
+      <link>https://sourald.com/notes/hardening-agent-permission-fences-and-mcp-tool-pinning/</link>
+      <guid>https://sourald.com/notes/hardening-agent-permission-fences-and-mcp-tool-pinning/</guid>
+      <pubDate>Mon, 07 Dec 2026 05:32:35 GMT</pubDate>
+      <description>What DeepCode's workspace fence checks, why generated macros and manifests need format-specific escaping, and how to verify MCP tool drift.</description>
+    </item>
     <item>
       <title>GRPO on 16 GB: Analytical VRAM Ceilings, KL Stability, and Five RLVR Reward-Gaming Leaks</title>
       <link>https://sourald.com/notes/grpo-16gb-vram-ceilings-and-reward-gaming/</link>

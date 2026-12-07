@@ -1,6 +1,6 @@
 # Applied AI Systems Lab Notes
 
-Reproducible experiments across **consumer-GPU LLM inference**, **coding-agent context economics**, **durable agent execution**, **post-training (GRPO/RLVR)**, and **hierarchy-aware retrieval**. Every note ships with exact hardware/commit metadata, raw CSVs, one-command reproduction, an unexpected finding, and an explicit *"What I'd Distrust"* section.
+Reproducible experiments across **consumer-GPU LLM inference**, **coding-agent context economics**, **durable agent execution**, **post-training (GRPO/RLVR)**, and **hierarchy-aware retrieval**. Experiment notes link to their raw measurements and reproduction steps. Security engineering notes link to the changes and the evidence behind them.
 
 - **RSS Feed:** [`https://sourald.com/feed.xml`](../feed.xml)
 - **Interactive Calculators:** [KV-Cache/VRAM-Fit, Token-Budget & Prefix-Routing Tools](../tools/index.html)
@@ -9,6 +9,11 @@ Reproducible experiments across **consumer-GPU LLM inference**, **coding-agent c
 ---
 
 ## December 2026
+
+### 5. [Hardening AI Agent Permission Fences, Shell Escaping & MCP Tool Pinning](hardening-agent-permission-fences-and-mcp-tool-pinning.md)
+**Date** `2026-12-07` · **Merged fix** [DeepCode #345](https://github.com/HKUDS/DeepCode/pull/345)
+
+Canonical path checks, descriptor-relative file writes and format-specific escaping, plus plans for MCP tool pinning, token regression diffs and OAuth step-up challenges.
 
 ### 4. [GRPO on 16 GB: Analytical VRAM Ceilings, KL Stability, and Five RLVR Reward-Gaming Leaks](grpo-16gb-vram-ceilings-and-reward-gaming.md)
 **Date:** `2026-12-02` · **Repo:** [grpo-16gb](https://github.com/cuhawk/grpo-16gb) · **Audit:** [summary and three raw CSVs](https://github.com/cuhawk/grpo-16gb/tree/main/benchmarks)
