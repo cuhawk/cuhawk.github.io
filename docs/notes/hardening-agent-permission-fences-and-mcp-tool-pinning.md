@@ -29,16 +29,25 @@ The FFmpeg path removes the temporary manifest in a `finally` block around execu
 
 ## Pin MCP tool definitions and compare session costs
 
-MCP clients see a tool's name, description and schema. If a server changes what it advertises under an approved name, approval can outlive the definition it was based on. The control I'm targeting for [MCPShield](https://github.com/cuhawk/MCPShield) **v1.1.0** is a SHA-256 pin over a canonical representation of the reviewed `tools/list` definition, including its description and input schema. Recompute it for later listings and require review when a digest changes. The digest covers the advertised definition. The call still needs its own policy and execution isolation.
+MCP clients see a tool's name, description and schema. If the server makes a change under the same name, the old approval can outlive the definition it covered. [MCPShield](https://github.com/cuhawk/MCPShield) [v1.1.0](https://github.com/cuhawk/MCPShield/releases/tag/v1.1.0) records a canonical SHA-256 digest for each reviewed `tools/list` definition. It includes the name, description, input schema and annotations. Reordering JSON object keys leaves the digest stable.
 
-```text
-reviewed definition -> canonical bytes -> SHA-256 -> approved pin
-current definition  -> canonical bytes -> SHA-256 -> compare with pin
+```yaml
+require_pinned_tools: true
+tool_lockfile: mcpshield.tools.lock.json
 ```
 
-[Lab Note 2](coding-agent-context-waste-ctx-profiler.md) profiled **8,501,429 tokens** across 182 turns using [ctx-profiler](https://github.com/cuhawk/ctx-profiler). For **v0.2.0**, the target is to diff two captured sessions by category. Compare the total alongside deltas for file re-reads, tool-output bloat and repeated schemas. I would keep the task and model fixed when using that diff to judge a change in the harness.
+With pinning required, the gateway checks the live catalog before forwarding an authorized call and blocks drifted, removed and unpinned tools. `mcpshield verify-tools --fail-on-drift` makes catalog drift fail a CI check and can emit SARIF for review. The release reports **158 passing tests**. The digest covers the advertised definition. The call still needs scoped authorization and an authenticated upstream.
 
-The [BastionAuth](https://github.com/cuhawk/BastionAuth) **v1.1.0** target covers a different check: whether the current authentication meets the assurance or freshness required by a sensitive resource. [RFC 9470](https://www.rfc-editor.org/rfc/rfc9470.html#section-3) defines a Bearer challenge with `insufficient_user_authentication` and the required `acr_values`, `max_age`, or both. The client can request a token that satisfies the challenge before retrying.
+[Lab Note 2](coding-agent-context-waste-ctx-profiler.md) profiled **8,501,429 tokens** across 182 turns using [ctx-profiler](https://github.com/cuhawk/ctx-profiler). The [v0.2.0](https://github.com/cuhawk/ctx-profiler/releases/tag/v0.2.0) adds `ctx-profiler diff` for baseline and candidate sessions. It reports candidate-minus-baseline changes across all six token categories, the waste rate and estimated cost. In this example CI fails when waste rises by more than two percentage points and keeps the JSON report for diagnosis.
+
+```bash
+ctx-profiler diff baseline/ candidate/ --format json --out context-diff.json \
+  --max-waste-delta-pct 2
+```
+
+Keep the model and workload fixed. The comparison sums every session in each input, so an extra transcript can move the totals by itself.
+
+[BastionAuth](https://github.com/cuhawk/BastionAuth) [v1.1.0](https://github.com/cuhawk/BastionAuth/releases/tag/v1.1.0) checks the strength and freshness of the user's authentication at the protected route. If a valid token falls short, the route returns HTTP 401 with the [RFC 9470](https://www.rfc-editor.org/rfc/rfc9470.html#section-3) error `insufficient_user_authentication` and the applicable `acr_values` or `max_age`. The client can use those requirements in its next authorization request. BastionAuth carries the original `acr` and `auth_time` claims through code redemption, refresh and introspection. Refreshing a token therefore leaves the original login time available for a freshness check.
 
 | Failure mode | Deterministic control |
 | --- | --- |
