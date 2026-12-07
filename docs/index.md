@@ -17,12 +17,13 @@ Go · Python · TypeScript · Kubernetes / Cilium / SPIFFE · OAuth 2.1 · MCP S
 
 ## Applied AI Systems Lab (Reproducible Core AI Research)
 
-Alongside security engineering, I run an independent **Applied AI Systems Lab** focused on consumer-GPU inference economics, coding-agent context profiling, durable agent execution, GRPO/RLVR post-training, and evaluation integrity. Every note ships raw CSVs, exact commit hashes, one-command reproductions, and an explicit *"What I'd Distrust"* audit.
+Alongside security engineering, I run an independent **Applied AI Systems Lab** focused on consumer-GPU inference economics, coding-agent context profiling, durable agent execution, GRPO/RLVR post-training, and evaluation integrity. The notes link to measurements, reproduction steps and upstream changes.
 
 - **[Lab Note 1: RTX 5080 16 GB Offload Cliff & `llama.cpp` KV Audit](notes/rtx5080-27b-offload-cliff-and-kv-audit.md)** — Live `Qwen3.8-27B` sweep (`-62.0%` decode collapse when spilling just 8 layers) + `<think>` reinjection penalty (`6.7×` re-evaluated tokens/turn).
 - **[Lab Note 2: Coding-Agent Context Waste (`ctx-profiler`)](notes/coding-agent-context-waste-ctx-profiler.md)** — Exact MECE attribution across `8.5M` multi-agent tokens (`56.84%` avoidable waste, `-61.65%` under compaction).
 - **[Lab Note 3: 240-Kill `SIGKILL` Agent Chaos & Hierarchical RAG](notes/agent-chaos-and-doc-hierarchy-rag.md)** — `160` naive vs `80` uncoordinated vs `0` WAL-journal duplicate side effects, plus `0.5208 → 1.0000` Recall@5 document-hierarchy ablation.
 - **[Lab Note 4: GRPO 16 GB VRAM Ceilings & RLVR Reward-Gaming Audit](notes/grpo-16gb-vram-ceilings-and-reward-gaming.md)** — 30-row analytical RTX 5080/L4 ceiling sweep (`21/30` vs `27/30` fit), CPU 3-seed k3 KL stability, and `5/9` accepted adversarial verifier probes.
+- **[Lab Note 5: Hardening AI Agent Permission Fences, Shell Escaping & MCP Tool Pinning](notes/hardening-agent-permission-fences-and-mcp-tool-pinning.md)** — Command matching and workspace fences from DeepCode #345, format-specific escaping and MCP tool integrity.
 - **[Interactive Core AI Tools](tools/index.html)** — Zero-install KV-Cache & VRAM-Fit Calculator, Coding-Agent Token-Budget Simulator, and Prefix-Affinity Routing Estimator.
 - **[`grpo-16gb`](https://github.com/cuhawk/grpo-16gb)** — Reproducible 16 GB / Colab GRPO & RLVR toolkit (`34` pytest in suite) with the [GRPO 16 GB audit](notes/grpo-16gb-vram-ceilings-and-reward-gaming.md), deterministic verifiers, and 3-seed bootstrap CIs.
 - **[`ctx-profiler` v0.1.1](https://github.com/cuhawk/ctx-profiler)** — `58` pytest in suite, including the `gemini-cli` parser; [Lab Note 2](notes/coding-agent-context-waste-ctx-profiler.md) profiles `8.5M` coding-agent tokens.
