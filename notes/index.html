@@ -18,7 +18,7 @@
         <link rel="prev" href="..">
       
       
-        <link rel="next" href="grpo-16gb-vram-ceilings-and-reward-gaming/">
+        <link rel="next" href="hardening-agent-permission-fences-and-mcp-tool-pinning/">
       
       
         
@@ -649,6 +649,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#5-hardening-ai-agent-permission-fences-shell-escaping-mcp-tool-pinning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Hardening AI Agent Permission Fences, Shell Escaping &amp; MCP Tool Pinning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#4-grpo-on-16-gb-analytical-vram-ceilings-kl-stability-and-five-rlvr-reward-gaming-leaks" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -718,6 +729,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="hardening-agent-permission-fences-and-mcp-tool-pinning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardening AI Agent Permission Fences, Shell Escaping & MCP Tool Pinning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2125,6 +2164,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#5-hardening-ai-agent-permission-fences-shell-escaping-mcp-tool-pinning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Hardening AI Agent Permission Fences, Shell Escaping &amp; MCP Tool Pinning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#4-grpo-on-16-gb-analytical-vram-ceilings-kl-stability-and-five-rlvr-reward-gaming-leaks" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2211,7 +2261,7 @@
 
 
 <h1 id="applied-ai-systems-lab-notes">Applied AI Systems Lab Notes<a class="headerlink" href="#applied-ai-systems-lab-notes" title="Permanent link">&para;</a></h1>
-<p>Reproducible experiments across <strong>consumer-GPU LLM inference</strong>, <strong>coding-agent context economics</strong>, <strong>durable agent execution</strong>, <strong>post-training (GRPO/RLVR)</strong>, and <strong>hierarchy-aware retrieval</strong>. Every note ships with exact hardware/commit metadata, raw CSVs, one-command reproduction, an unexpected finding, and an explicit <em>"What I'd Distrust"</em> section.</p>
+<p>Reproducible experiments across <strong>consumer-GPU LLM inference</strong>, <strong>coding-agent context economics</strong>, <strong>durable agent execution</strong>, <strong>post-training (GRPO/RLVR)</strong>, and <strong>hierarchy-aware retrieval</strong>. Experiment notes link to their raw measurements and reproduction steps. Security engineering notes link to the changes and the evidence behind them.</p>
 <ul>
 <li><strong>RSS Feed:</strong> <a href="../feed.xml"><code>https://sourald.com/feed.xml</code></a></li>
 <li><strong>Interactive Calculators:</strong> <a href="../tools/">KV-Cache/VRAM-Fit, Token-Budget &amp; Prefix-Routing Tools</a></li>
@@ -2219,6 +2269,9 @@
 </ul>
 <hr />
 <h2 id="december-2026">December 2026<a class="headerlink" href="#december-2026" title="Permanent link">&para;</a></h2>
+<h3 id="5-hardening-ai-agent-permission-fences-shell-escaping-mcp-tool-pinning">5. <a href="hardening-agent-permission-fences-and-mcp-tool-pinning/">Hardening AI Agent Permission Fences, Shell Escaping &amp; MCP Tool Pinning</a><a class="headerlink" href="#5-hardening-ai-agent-permission-fences-shell-escaping-mcp-tool-pinning" title="Permanent link">&para;</a></h3>
+<p><strong>Date</strong> <code>2026-12-07</code> · <strong>Merged fix</strong> <a href="https://github.com/HKUDS/DeepCode/pull/345">DeepCode #345</a></p>
+<p>Canonical path checks, descriptor-relative file writes and format-specific escaping, plus plans for MCP tool pinning, token regression diffs and OAuth step-up challenges.</p>
 <h3 id="4-grpo-on-16-gb-analytical-vram-ceilings-kl-stability-and-five-rlvr-reward-gaming-leaks">4. <a href="grpo-16gb-vram-ceilings-and-reward-gaming/">GRPO on 16 GB: Analytical VRAM Ceilings, KL Stability, and Five RLVR Reward-Gaming Leaks</a><a class="headerlink" href="#4-grpo-on-16-gb-analytical-vram-ceilings-kl-stability-and-five-rlvr-reward-gaming-leaks" title="Permanent link">&para;</a></h3>
 <p><strong>Date:</strong> <code>2026-12-02</code> · <strong>Repo:</strong> <a href="https://github.com/cuhawk/grpo-16gb">grpo-16gb</a> · <strong>Audit:</strong> <a href="https://github.com/cuhawk/grpo-16gb/tree/main/benchmarks">summary and three raw CSVs</a></p>
 <p>Across 30 analytical NF4 configurations, <code>21/30</code> fit the RTX 5080's <code>15.2 GB</code> usable limit and <code>27/30</code> fit the L4's <code>22.8 GB</code> limit. The CPU three-arm KL sweep stayed finite in <code>24/24</code> runs, while deterministic RLVR verifiers accepted <strong><code>5/9</code></strong> crafted adversaries.</p>
