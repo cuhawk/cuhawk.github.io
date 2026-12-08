@@ -18,7 +18,7 @@
         <link rel="prev" href="..">
       
       
-        <link rel="next" href="hardening-agent-permission-fences-and-mcp-tool-pinning/">
+        <link rel="next" href="vllm-prefix-affinity-routing-t4-benchmark/">
       
       
         
@@ -649,6 +649,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#6-vllm-0340-prefix-affinity-routing-on-a-15-gb-tesla-t4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. vLLM 0.34.0 Prefix-Affinity Routing on a 15 GB Tesla T4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#5-hardening-ai-agent-permission-fences-shell-escaping-mcp-tool-pinning" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -729,6 +740,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="vllm-prefix-affinity-routing-t4-benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM 0.34.0 Prefix-Affinity Routing on T4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2164,6 +2203,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#6-vllm-0340-prefix-affinity-routing-on-a-15-gb-tesla-t4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. vLLM 0.34.0 Prefix-Affinity Routing on a 15 GB Tesla T4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#5-hardening-ai-agent-permission-fences-shell-escaping-mcp-tool-pinning" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2269,6 +2319,9 @@
 </ul>
 <hr />
 <h2 id="december-2026">December 2026<a class="headerlink" href="#december-2026" title="Permanent link">&para;</a></h2>
+<h3 id="6-vllm-0340-prefix-affinity-routing-on-a-15-gb-tesla-t4">6. <a href="vllm-prefix-affinity-routing-t4-benchmark/">vLLM 0.34.0 Prefix-Affinity Routing on a 15 GB Tesla T4</a><a class="headerlink" href="#6-vllm-0340-prefix-affinity-routing-on-a-15-gb-tesla-t4" title="Permanent link">&para;</a></h3>
+<p><strong>Date:</strong> <code>2026-12-08</code> · <strong>Hardware:</strong> <code>NVIDIA Tesla T4 15 GB</code> · <strong>Engine:</strong> <code>vLLM 0.34.0</code> · <strong>Repo:</strong> <a href="https://github.com/cuhawk/p2InferRoute">p2InferRoute</a></p>
+<p>Across two live co-resident <code>vLLM 0.34.0</code> replicas (<code>120</code> SSE requests, <code>24</code> prefixes, concurrency <code>4</code>), prefix affinity cut p50 TTFT <code>-8.2%</code>, p95 <code>-7.1%</code>, p99 <code>-81.1%</code> vs round robin, and was the only policy with nonzero SLO goodput (<code>0.56 req/s</code> vs <code>0.00 req/s</code>), while <code>least_loaded</code> kept the tightest p99 (<code>276.83 ms</code>).</p>
 <h3 id="5-hardening-ai-agent-permission-fences-shell-escaping-mcp-tool-pinning">5. <a href="hardening-agent-permission-fences-and-mcp-tool-pinning/">Hardening AI Agent Permission Fences, Shell Escaping &amp; MCP Tool Pinning</a><a class="headerlink" href="#5-hardening-ai-agent-permission-fences-shell-escaping-mcp-tool-pinning" title="Permanent link">&para;</a></h3>
 <p><strong>Date</strong> <code>2026-12-07</code> · <strong>Merged fix</strong> <a href="https://github.com/HKUDS/DeepCode/pull/345">DeepCode #345</a></p>
 <p>Canonical path checks, descriptor-relative file writes and format-specific escaping, plus MCP tool pinning, session regression diffs and OAuth step-up challenges.</p>
