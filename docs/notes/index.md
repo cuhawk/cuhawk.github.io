@@ -10,6 +10,11 @@ Reproducible experiments across **consumer-GPU LLM inference**, **coding-agent c
 
 ## December 2026
 
+### 6. [vLLM 0.34.0 Prefix-Affinity Routing on a 15 GB Tesla T4](vllm-prefix-affinity-routing-t4-benchmark.md)
+**Date:** `2026-12-08` · **Hardware:** `NVIDIA Tesla T4 15 GB` · **Engine:** `vLLM 0.34.0` · **Repo:** [p2InferRoute](https://github.com/cuhawk/p2InferRoute)
+
+Across two live co-resident `vLLM 0.34.0` replicas (`120` SSE requests, `24` prefixes, concurrency `4`), prefix affinity cut p50 TTFT `-8.2%`, p95 `-7.1%`, p99 `-81.1%` vs round robin, and was the only policy with nonzero SLO goodput (`0.56 req/s` vs `0.00 req/s`), while `least_loaded` kept the tightest p99 (`276.83 ms`).
+
 ### 5. [Hardening AI Agent Permission Fences, Shell Escaping & MCP Tool Pinning](hardening-agent-permission-fences-and-mcp-tool-pinning.md)
 **Date** `2026-12-07` · **Merged fix** [DeepCode #345](https://github.com/HKUDS/DeepCode/pull/345)
 
