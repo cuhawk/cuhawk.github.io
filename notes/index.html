@@ -18,7 +18,7 @@
         <link rel="prev" href="..">
       
       
-        <link rel="next" href="kubeblast-tokenrequest-runtime-socket-policy-validation/">
+        <link rel="next" href="mcpshield-rfc9728-oauth-session-binding/">
       
       
         
@@ -649,6 +649,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#8-closing-mcp-streamable-http-auth-gaps-rfc-9728-metadata-principal-bound-sessions-fail-closed-tool-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Closing MCP Streamable HTTP Auth Gaps: RFC 9728 Metadata, Principal-Bound Sessions &amp; Fail-Closed Tool Permissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#7-chaining-kubernetes-tokenrequest-runtime-sockets-to-cloud-admin-and-validating-opakyverno-policies-against-real-binaries" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -751,6 +762,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="mcpshield-rfc9728-oauth-session-binding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCPShield v1.2.0 RFC 9728 OAuth & Session Binding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2242,6 +2281,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#8-closing-mcp-streamable-http-auth-gaps-rfc-9728-metadata-principal-bound-sessions-fail-closed-tool-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Closing MCP Streamable HTTP Auth Gaps: RFC 9728 Metadata, Principal-Bound Sessions &amp; Fail-Closed Tool Permissions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#7-chaining-kubernetes-tokenrequest-runtime-sockets-to-cloud-admin-and-validating-opakyverno-policies-against-real-binaries" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2369,6 +2419,9 @@
 </ul>
 <hr />
 <h2 id="december-2026">December 2026<a class="headerlink" href="#december-2026" title="Permanent link">&para;</a></h2>
+<h3 id="8-closing-mcp-streamable-http-auth-gaps-rfc-9728-metadata-principal-bound-sessions-fail-closed-tool-permissions">8. <a href="mcpshield-rfc9728-oauth-session-binding/">Closing MCP Streamable HTTP Auth Gaps: RFC 9728 Metadata, Principal-Bound Sessions &amp; Fail-Closed Tool Permissions</a><a class="headerlink" href="#8-closing-mcp-streamable-http-auth-gaps-rfc-9728-metadata-principal-bound-sessions-fail-closed-tool-permissions" title="Permanent link">&para;</a></h3>
+<p><strong>Date:</strong> <code>2026-12-10</code> · <strong>Release:</strong> <a href="https://github.com/cuhawk/MCPShield/releases/tag/v1.2.0">MCPShield v1.2.0</a> · <strong>Upstream PR:</strong> <a href="https://github.com/BerriAI/litellm/pull/57583">BerriAI/litellm#57583</a></p>
+<p>Adds RFC 9728 Protected Resource Metadata, RFC 6750 step-up scope challenges, <code>RS256</code>/<code>ES256</code>/<code>EdDSA</code> + <code>kid</code> keyring + fail-closed <code>JTIReplayGuard</code> (<code>0.0964 ms</code> p50), and principal-bound <code>MCP-Session-Id</code> hijack/fixation blocking (<code>0.0004 ms</code> p50, <code>173/173</code> pytest) — plus why <code>None</code>-as-allow-all exception fallbacks fail open (<code>764/764</code> LiteLLM MCP auth tests).</p>
 <h3 id="7-chaining-kubernetes-tokenrequest-runtime-sockets-to-cloud-admin-and-validating-opakyverno-policies-against-real-binaries">7. <a href="kubeblast-tokenrequest-runtime-socket-policy-validation/">Chaining Kubernetes <code>TokenRequest</code> &amp; Runtime Sockets to Cloud Admin — and Validating OPA/Kyverno Policies Against Real Binaries</a><a class="headerlink" href="#7-chaining-kubernetes-tokenrequest-runtime-sockets-to-cloud-admin-and-validating-opakyverno-policies-against-real-binaries" title="Permanent link">&para;</a></h3>
 <p><strong>Date:</strong> <code>2026-12-09</code> · <strong>Validators:</strong> <code>opa v1.4.2</code>, <code>kyverno v1.17.0</code> · <strong>Repo:</strong> <a href="https://github.com/cuhawk/KubeBlast/releases/tag/v1.1.0">KubeBlast v1.1.0</a></p>
 <p>Models <code>create serviceaccounts/token</code> -&gt; IRSA/Workload Identity chains, container runtime socket mounts, dangerous Linux capabilities, and host namespace escapes (<code>118/118</code> pytest green, <code>100%</code> P/R, <code>0</code> FPs) — and documents two real Kyverno policy false positives caught only by running the real <code>kyverno</code> binary.</p>
