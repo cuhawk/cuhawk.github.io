@@ -10,6 +10,11 @@ Reproducible experiments across **consumer-GPU LLM inference**, **coding-agent c
 
 ## December 2026
 
+### 7. [Chaining Kubernetes `TokenRequest` & Runtime Sockets to Cloud Admin — and Validating OPA/Kyverno Policies Against Real Binaries](kubeblast-tokenrequest-runtime-socket-policy-validation.md)
+**Date:** `2026-12-09` · **Validators:** `opa v1.4.2`, `kyverno v1.17.0` · **Repo:** [KubeBlast v1.1.0](https://github.com/cuhawk/KubeBlast/releases/tag/v1.1.0)
+
+Models `create serviceaccounts/token` -> IRSA/Workload Identity chains, container runtime socket mounts, dangerous Linux capabilities, and host namespace escapes (`118/118` pytest green, `100%` P/R, `0` FPs) — and documents two real Kyverno policy false positives caught only by running the real `kyverno` binary.
+
 ### 6. [vLLM 0.34.0 Prefix-Affinity Routing on a 15 GB Tesla T4](vllm-prefix-affinity-routing-t4-benchmark.md)
 **Date:** `2026-12-08` · **Hardware:** `NVIDIA Tesla T4 15 GB` · **Engine:** `vLLM 0.34.0` · **Repo:** [p2InferRoute](https://github.com/cuhawk/p2InferRoute)
 

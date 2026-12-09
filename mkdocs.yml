@@ -76,6 +76,7 @@ nav:
   - Home: index.md
   - Lab Notes:
     - All Lab Notes (RSS): notes/index.md
+    - KubeBlast v1.1.0 TokenRequest & OPA/Kyverno Policy Validation: notes/kubeblast-tokenrequest-runtime-socket-policy-validation.md
     - vLLM 0.34.0 Prefix-Affinity Routing on T4: notes/vllm-prefix-affinity-routing-t4-benchmark.md
     - Hardening AI Agent Permission Fences, Shell Escaping & MCP Tool Pinning: notes/hardening-agent-permission-fences-and-mcp-tool-pinning.md
     - GRPO 16 GB VRAM Ceilings & Reward-Gaming Audit: notes/grpo-16gb-vram-ceilings-and-reward-gaming.md
