@@ -10,6 +10,11 @@ Reproducible experiments across **consumer-GPU LLM inference**, **coding-agent c
 
 ## December 2026
 
+### 8. [Closing MCP Streamable HTTP Auth Gaps: RFC 9728 Metadata, Principal-Bound Sessions & Fail-Closed Tool Permissions](mcpshield-rfc9728-oauth-session-binding.md)
+**Date:** `2026-12-10` · **Release:** [MCPShield v1.2.0](https://github.com/cuhawk/MCPShield/releases/tag/v1.2.0) · **Upstream PR:** [BerriAI/litellm#57583](https://github.com/BerriAI/litellm/pull/57583)
+
+Adds RFC 9728 Protected Resource Metadata, RFC 6750 step-up scope challenges, `RS256`/`ES256`/`EdDSA` + `kid` keyring + fail-closed `JTIReplayGuard` (`0.0964 ms` p50), and principal-bound `MCP-Session-Id` hijack/fixation blocking (`0.0004 ms` p50, `173/173` pytest) — plus why `None`-as-allow-all exception fallbacks fail open (`764/764` LiteLLM MCP auth tests).
+
 ### 7. [Chaining Kubernetes `TokenRequest` & Runtime Sockets to Cloud Admin — and Validating OPA/Kyverno Policies Against Real Binaries](kubeblast-tokenrequest-runtime-socket-policy-validation.md)
 **Date:** `2026-12-09` · **Validators:** `opa v1.4.2`, `kyverno v1.17.0` · **Repo:** [KubeBlast v1.1.0](https://github.com/cuhawk/KubeBlast/releases/tag/v1.1.0)
 
