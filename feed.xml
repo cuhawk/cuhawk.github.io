@@ -5,8 +5,15 @@
     <link>https://sourald.com/notes/</link>
     <description>Reproducible Core AI systems experiments across consumer-GPU LLM inference, coding-agent context economics, durable execution, GRPO/RLVR post-training, and retrieval evaluation.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 08 Dec 2026 12:10:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 11:35:00 GMT</lastBuildDate>
     <atom:link href="https://sourald.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Chaining Kubernetes TokenRequest &amp; Runtime Sockets to Cloud Admin — and Validating OPA/Kyverno Policies Against Real Binaries</title>
+      <link>https://sourald.com/notes/kubeblast-tokenrequest-runtime-socket-policy-validation/</link>
+      <guid>https://sourald.com/notes/kubeblast-tokenrequest-runtime-socket-policy-validation/</guid>
+      <pubDate>Wed, 09 Dec 2026 11:35:00 GMT</pubDate>
+      <description>Modeling Kubernetes TokenRequest-to-IRSA chains, runtime socket hostPath mounts, and dangerous Linux capabilities in KubeBlast v1.1.0 (118/118 tests, real OPA v1.4.2 and Kyverno v1.17.0 validation, 100% precision/recall).</description>
+    </item>
     <item>
       <title>vLLM 0.34.0 Prefix-Affinity Routing on a 15 GB Tesla T4</title>
       <link>https://sourald.com/notes/vllm-prefix-affinity-routing-t4-benchmark/</link>
