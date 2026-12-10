@@ -10,6 +10,11 @@ Reproducible experiments across **consumer-GPU LLM inference**, **coding-agent c
 
 ## December 2026
 
+### 9. [Compiling Tetragon eBPF Credential-File Guards & SARIF 2.1.0 Gates — Plus Fixing Denylist Bypass and FIFO Hangs in Nuclei](aegismesh-ebpf-fileguard-sarif.md)
+**Date:** `2026-12-10` · **Release:** [AegisMesh v1.1.0](https://github.com/cuhawk/AegisMesh/releases/tag/v1.1.0) · **Upstream PR:** [projectdiscovery/nuclei#8732](https://github.com/projectdiscovery/nuclei/pull/8732)
+
+Adds Tetragon `security_file_open` eBPF `fileGuard` policies (`96/96` hostile mutations caught, pinned Tetragon v1.5.0 CRD validated) and native SARIF 2.1.0 prover/drift export (`AEGIS-001`..`AEGIS-010`, `AEGIS-DRIFT-001`) in AegisMesh v1.1.0 — plus upstream Nuclei `file`-protocol denylist precedence and FIFO hang prevention (`go test -race` green).
+
 ### 8. [Closing MCP Streamable HTTP Auth Gaps: RFC 9728 Metadata, Principal-Bound Sessions & Fail-Closed Tool Permissions](mcpshield-rfc9728-oauth-session-binding.md)
 **Date:** `2026-12-10` · **Release:** [MCPShield v1.2.0](https://github.com/cuhawk/MCPShield/releases/tag/v1.2.0) · **Upstream PR:** [BerriAI/litellm#57583](https://github.com/BerriAI/litellm/pull/57583)
 

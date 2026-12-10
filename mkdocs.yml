@@ -76,6 +76,7 @@ nav:
   - Home: index.md
   - Lab Notes:
     - All Lab Notes (RSS): notes/index.md
+    - AegisMesh v1.1.0 eBPF FileGuard & SARIF 2.1.0: notes/aegismesh-ebpf-fileguard-sarif.md
     - MCPShield v1.2.0 RFC 9728 OAuth & Session Binding: notes/mcpshield-rfc9728-oauth-session-binding.md
     - KubeBlast v1.1.0 TokenRequest & OPA/Kyverno Policy Validation: notes/kubeblast-tokenrequest-runtime-socket-policy-validation.md
     - vLLM 0.34.0 Prefix-Affinity Routing on T4: notes/vllm-prefix-affinity-routing-t4-benchmark.md
