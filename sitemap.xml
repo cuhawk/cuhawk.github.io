@@ -2,170 +2,174 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://sourald.com/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/evidence/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/certifications/crte/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/certifications/oscp/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/certifications/osep/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/certifications/prolabs/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/local-ai/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/local-ai/deepseek-v4-flash/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/local-ai/lipsync-on-a-moving-face/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/local-ai/qwen38-27b-16gb/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/notes/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
+    </url>
+    <url>
+         <loc>https://sourald.com/notes/aegismesh-ebpf-fileguard-sarif/</loc>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/notes/agent-chaos-and-doc-hierarchy-rag/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/notes/coding-agent-context-waste-ctx-profiler/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/notes/grpo-16gb-vram-ceilings-and-reward-gaming/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/notes/hardening-agent-permission-fences-and-mcp-tool-pinning/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/notes/kubeblast-tokenrequest-runtime-socket-policy-validation/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/notes/mcpshield-rfc9728-oauth-session-binding/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/notes/rtx5080-27b-offload-cliff-and-kv-audit/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/notes/vllm-prefix-affinity-routing-t4-benchmark/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/pentesting/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/pentesting/Evasion/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/pentesting/cobalt/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/pentesting/linux/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/pentesting/relaying/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/programming/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/programming/Booking%20API%20C%23/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/programming/DSA/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/programming/GameServer/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/programming/Maximize%20shortcut%20nodes/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/programming/Milk%20App%20c%23/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/programming/React/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/programming/Reverse/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/programming/Snake/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/programming/Sorting%20Idealogy/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/programming/Tree%20Use%20Idealogy/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/programming/bitwise/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/programming/func/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/programming/numofatoms/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/writing/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/writing/deterministic-agent-evals-and-kv-routing/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/writing/mcp-zero-trust-sandboxing/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://sourald.com/writing/oauth21-postgres-force-rls/</loc>
-         <lastmod>2026-12-09</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
 </urlset>

@@ -5,8 +5,15 @@
     <link>https://sourald.com/notes/</link>
     <description>Reproducible Core AI systems experiments across consumer-GPU LLM inference, coding-agent context economics, durable execution, GRPO/RLVR post-training, and retrieval evaluation.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 09 Dec 2026 19:36:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 18:18:00 GMT</lastBuildDate>
     <atom:link href="https://sourald.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Compiling Tetragon eBPF Credential-File Guards &amp; SARIF 2.1.0 Gates — Plus Fixing Denylist Bypass and FIFO Hangs in Nuclei</title>
+      <link>https://sourald.com/notes/aegismesh-ebpf-fileguard-sarif/</link>
+      <guid>https://sourald.com/notes/aegismesh-ebpf-fileguard-sarif/</guid>
+      <pubDate>Thu, 10 Dec 2026 18:18:00 GMT</pubDate>
+      <description>AegisMesh v1.1.0 adds Tetragon v1.5.0 CRD-validated security_file_open eBPF fileGuard policies (96/96 hostile mutations caught) and native SARIF 2.1.0 prover/drift export, paired with upstream projectdiscovery/nuclei#8732 fixing file-protocol denylist bypass and FIFO worker hangs.</description>
+    </item>
     <item>
       <title>Closing MCP Streamable HTTP Auth Gaps: RFC 9728 Metadata, Principal-Bound Sessions &amp; Fail-Closed Tool Permissions</title>
       <link>https://sourald.com/notes/mcpshield-rfc9728-oauth-session-binding/</link>

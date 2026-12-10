@@ -18,7 +18,7 @@
         <link rel="prev" href="..">
       
       
-        <link rel="next" href="mcpshield-rfc9728-oauth-session-binding/">
+        <link rel="next" href="aegismesh-ebpf-fileguard-sarif/">
       
       
         
@@ -649,6 +649,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#9-compiling-tetragon-ebpf-credential-file-guards-sarif-210-gates-plus-fixing-denylist-bypass-and-fifo-hangs-in-nuclei" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Compiling Tetragon eBPF Credential-File Guards &amp; SARIF 2.1.0 Gates — Plus Fixing Denylist Bypass and FIFO Hangs in Nuclei
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#8-closing-mcp-streamable-http-auth-gaps-rfc-9728-metadata-principal-bound-sessions-fail-closed-tool-permissions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -762,6 +773,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="aegismesh-ebpf-fileguard-sarif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AegisMesh v1.1.0 eBPF FileGuard & SARIF 2.1.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2281,6 +2320,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#9-compiling-tetragon-ebpf-credential-file-guards-sarif-210-gates-plus-fixing-denylist-bypass-and-fifo-hangs-in-nuclei" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Compiling Tetragon eBPF Credential-File Guards &amp; SARIF 2.1.0 Gates — Plus Fixing Denylist Bypass and FIFO Hangs in Nuclei
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#8-closing-mcp-streamable-http-auth-gaps-rfc-9728-metadata-principal-bound-sessions-fail-closed-tool-permissions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2419,6 +2469,9 @@
 </ul>
 <hr />
 <h2 id="december-2026">December 2026<a class="headerlink" href="#december-2026" title="Permanent link">&para;</a></h2>
+<h3 id="9-compiling-tetragon-ebpf-credential-file-guards-sarif-210-gates-plus-fixing-denylist-bypass-and-fifo-hangs-in-nuclei">9. <a href="aegismesh-ebpf-fileguard-sarif/">Compiling Tetragon eBPF Credential-File Guards &amp; SARIF 2.1.0 Gates — Plus Fixing Denylist Bypass and FIFO Hangs in Nuclei</a><a class="headerlink" href="#9-compiling-tetragon-ebpf-credential-file-guards-sarif-210-gates-plus-fixing-denylist-bypass-and-fifo-hangs-in-nuclei" title="Permanent link">&para;</a></h3>
+<p><strong>Date:</strong> <code>2026-12-10</code> · <strong>Release:</strong> <a href="https://github.com/cuhawk/AegisMesh/releases/tag/v1.1.0">AegisMesh v1.1.0</a> · <strong>Upstream PR:</strong> <a href="https://github.com/projectdiscovery/nuclei/pull/8732">projectdiscovery/nuclei#8732</a></p>
+<p>Adds Tetragon <code>security_file_open</code> eBPF <code>fileGuard</code> policies (<code>96/96</code> hostile mutations caught, pinned Tetragon v1.5.0 CRD validated) and native SARIF 2.1.0 prover/drift export (<code>AEGIS-001</code>..<code>AEGIS-010</code>, <code>AEGIS-DRIFT-001</code>) in AegisMesh v1.1.0 — plus upstream Nuclei <code>file</code>-protocol denylist precedence and FIFO hang prevention (<code>go test -race</code> green).</p>
 <h3 id="8-closing-mcp-streamable-http-auth-gaps-rfc-9728-metadata-principal-bound-sessions-fail-closed-tool-permissions">8. <a href="mcpshield-rfc9728-oauth-session-binding/">Closing MCP Streamable HTTP Auth Gaps: RFC 9728 Metadata, Principal-Bound Sessions &amp; Fail-Closed Tool Permissions</a><a class="headerlink" href="#8-closing-mcp-streamable-http-auth-gaps-rfc-9728-metadata-principal-bound-sessions-fail-closed-tool-permissions" title="Permanent link">&para;</a></h3>
 <p><strong>Date:</strong> <code>2026-12-10</code> · <strong>Release:</strong> <a href="https://github.com/cuhawk/MCPShield/releases/tag/v1.2.0">MCPShield v1.2.0</a> · <strong>Upstream PR:</strong> <a href="https://github.com/BerriAI/litellm/pull/57583">BerriAI/litellm#57583</a></p>
 <p>Adds RFC 9728 Protected Resource Metadata, RFC 6750 step-up scope challenges, <code>RS256</code>/<code>ES256</code>/<code>EdDSA</code> + <code>kid</code> keyring + fail-closed <code>JTIReplayGuard</code> (<code>0.0964 ms</code> p50), and principal-bound <code>MCP-Session-Id</code> hijack/fixation blocking (<code>0.0004 ms</code> p50, <code>173/173</code> pytest) — plus why <code>None</code>-as-allow-all exception fallbacks fail open (<code>764/764</code> LiteLLM MCP auth tests).</p>
