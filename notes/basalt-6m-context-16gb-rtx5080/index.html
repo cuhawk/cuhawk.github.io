@@ -1,0 +1,3010 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How heterogeneous --slot-tiers, a zero-recapture lazy pinned host KV slab pool, elastic 2 MiB VMM QSA indexers, and a 57 MiB zero-copy swarm router fit 4×1M + 2×512K + 4×256K multi-agent serving onto a single 16 GB RTX 5080 Laptop GPU with 0.00 GiB SSD spill and 9/9 simultaneous needle recall at 900K+450K+200K.">
+      
+      
+        <meta name="author" content="Soural D">
+      
+      
+        <link rel="canonical" href="https://sourald.com/notes/basalt-6m-context-16gb-rtx5080/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../aegismesh-ebpf-fileguard-sarif/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>6.29M Context Slots at 361.8 tok/s on One 16 GB Laptop GPU - Soural D · AI & Offensive Security</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  
+  
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Soural D · AI & Offensive Security" />
+  <meta property="og:title" content="6.29M Context Slots at 361.8 tok/s on 16 GB VRAM · Soural D · AI & Offensive Security" />
+  <meta property="og:description" content="How heterogeneous --slot-tiers, a zero-recapture lazy pinned host KV slab pool, elastic 2 MiB VMM QSA indexers, and a 57 MiB zero-copy swarm router fit 4×1M + 2×512K + 4×256K multi-agent serving onto a single 16 GB RTX 5080 Laptop GPU with 0.00 GiB SSD spill and 9/9 simultaneous needle recall at 900K+450K+200K." />
+  <meta property="og:url" content="https://sourald.com/notes/basalt-6m-context-16gb-rtx5080/" />
+  <meta property="og:image" content="https://sourald.com/notes/assets/basalt_6m_og_card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="6.29M Context Slots at 361.8 tok/s on 16 GB VRAM · Soural D · AI & Offensive Security" />
+  <meta name="twitter:description" content="How heterogeneous --slot-tiers, a zero-recapture lazy pinned host KV slab pool, elastic 2 MiB VMM QSA indexers, and a 57 MiB zero-copy swarm router fit 4×1M + 2×512K + 4×256K multi-agent serving onto a single 16 GB RTX 5080 Laptop GPU with 0.00 GiB SSD spill and 9/9 simultaneous needle recall at 900K+450K+200K." />
+  <meta name="twitter:image" content="https://sourald.com/notes/assets/basalt_6m_og_card.png" />
+  <link rel="alternate" type="application/rss+xml" title="Soural D · Applied AI Systems Lab RSS" href="https://sourald.com/feed.xml" />
+  <link rel="me" href="https://github.com/cuhawk" />
+  <link rel="me" href="https://x.com/DandothiSoural" />
+  <link rel="me" href="https://huggingface.co/cuhawk17" />
+  <link rel="me" href="https://www.linkedin.com/in/souralcuhawk/" />
+  <link rel="me" href="https://hackerone.com/cuhawk" />
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#629m-context-slots-at-3618-toks-on-one-16-gb-laptop-gpu" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Soural D · AI &amp; Offensive Security" class="md-header__button md-logo" aria-label="Soural D · AI & Offensive Security" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Soural D · AI & Offensive Security
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              6.29M Context Slots at 361.8 tok/s on One 16 GB Laptop GPU
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="blue-grey" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/cuhawk" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    github.com/cuhawk
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Lab Notes
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../tools/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  AI Tools
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../evidence/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Evidence
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../demos/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Interactive Demos
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../writing/" class="md-tabs__link">
+          
+  
+  
+  Case Studies
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../local-ai/" class="md-tabs__link">
+          
+  
+  
+  Local AI
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../pentesting/" class="md-tabs__link">
+          
+  
+  
+  Pentesting
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../certifications/oscp/" class="md-tabs__link">
+          
+  
+  
+  Certifications
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../programming/" class="md-tabs__link">
+          
+  
+  
+  Archive
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Soural D · AI &amp; Offensive Security" class="md-nav__button md-logo" aria-label="Soural D · AI & Offensive Security" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Soural D · AI & Offensive Security
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/cuhawk" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    github.com/cuhawk
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Notes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab Notes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    All Lab Notes (RSS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.29M Context Slots at 361.8 tok/s on 16 GB VRAM
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.29M Context Slots at 361.8 tok/s on 16 GB VRAM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claim
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-two-wall-scaling-law-on-16-gb-vram-60-gb-ram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Two-Wall Scaling Law on 16 GB VRAM + 60 GB RAM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. The Two-Wall Scaling Law on 16 GB VRAM + 60 GB RAM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#complete-hardware-scaling-table-qwen4-35b-a3b-nvfp4-rtx-5080-16-gb-120w" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete Hardware Scaling Table (Qwen4-35B-A3B NVFP4, RTX 5080 16 GB, 120W)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-end-to-end-system-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. End-to-End System Architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-inside-the-engine-fork-cuhawkbasalt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Inside the Engine Fork (cuhawk/basalt)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Inside the Engine Fork (cuhawk/basalt)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pr-1-heterogeneous-slot-tiers-featslot-tiers-d42a0e5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PR 1: Heterogeneous --slot-tiers (feat/slot-tiers, d42a0e5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pr-2-zero-recapture-lazy-pinned-host-kv-kvhostslabpool-750deaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PR 2: Zero-Recapture Lazy Pinned Host KV (KvHostSlabPool, 750deaa)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pr-25-elastic-2-mib-vmm-idx_pooled-lazy-idle-slots-6336292" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PR 2.5: Elastic 2 MiB VMM idx_pooled + Lazy Idle Slots (6336292)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-inside-the-swarm-router-cuhawkbasalt-swarm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Inside the Swarm Router (cuhawk/basalt-swarm)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-verification-release-gate-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Verification &amp; Release-Gate Evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Verification &amp; Release-Gate Evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-cold-vs-cold-22-event-multi-agent-trace-seed42-disjoint-prompt_salt-0-leaked-cache-hits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Cold-vs-Cold 22-Event Multi-Agent Trace (seed=42, disjoint prompt_salt, 0 leaked cache hits)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-simultaneous-900k-450k-200k-live-needle-in-a-haystack-gate-1549874-live-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Simultaneous 900K + 450K + 200K Live Needle-in-a-Haystack Gate (1,549,874 Live Tokens)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-kernel-parity-memory-safety-budget-recycling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. Kernel Parity, Memory Safety &amp; Budget Recycling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-one-command-reproduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. One-Command Reproduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-what-id-distrust-in-this-experiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. What I'd Distrust in This Experiment
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aegismesh-ebpf-fileguard-sarif/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AegisMesh v1.1.0 eBPF FileGuard & SARIF 2.1.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mcpshield-rfc9728-oauth-session-binding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCPShield v1.2.0 RFC 9728 OAuth & Session Binding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kubeblast-tokenrequest-runtime-socket-policy-validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KubeBlast v1.1.0 TokenRequest & OPA/Kyverno Policy Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vllm-prefix-affinity-routing-t4-benchmark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    vLLM 0.34.0 Prefix-Affinity Routing on T4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hardening-agent-permission-fences-and-mcp-tool-pinning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardening AI Agent Permission Fences, Shell Escaping & MCP Tool Pinning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grpo-16gb-vram-ceilings-and-reward-gaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GRPO 16 GB VRAM Ceilings & Reward-Gaming Audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rtx5080-27b-offload-cliff-and-kv-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTX 5080 27B Offload Cliff & KV Audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coding-agent-context-waste-ctx-profiler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding-Agent Context Waste (ctx-profiler)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent-chaos-and-doc-hierarchy-rag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SIGKILL Agent Chaos & Hierarchical RAG
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AI Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../demos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interactive Demos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Studies
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Case Studies
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../writing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../writing/mcp-zero-trust-sandboxing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zero-Trust MCP Gateways & Sandboxing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../writing/oauth21-postgres-force-rls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OAuth 2.1 + PostgreSQL FORCE RLS at 4.3k req/s
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../writing/deterministic-agent-evals-and-kv-routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deterministic Agent Evals & Prefix-Affinity Routing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local AI
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Local AI
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../local-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../local-ai/deepseek-v4-flash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DeepSeek-V4-Flash at 14 tok/s
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../local-ai/qwen38-27b-16gb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Qwen3.8-27B at 127k context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../local-ai/lipsync-on-a-moving-face/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lipsync on a moving face
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pentesting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Pentesting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pentesting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pentesting/Evasion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evasion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pentesting/linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux AD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pentesting/relaying/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relaying
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pentesting/cobalt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cobalt Strike
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Certifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Certifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../certifications/oscp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../certifications/osep/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSEP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../certifications/crte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CRTE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../certifications/prolabs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTB ProLabs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Archive
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Archive
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DSA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming/DSA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DFS vs BFS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming/func/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ Functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming/bitwise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bitwise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming/Reverse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reversing Bits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming/numofatoms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Number Of Atoms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming/Maximize%20shortcut%20nodes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Max Number of Edges
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming/Sorting%20Idealogy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sorting Idealogy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming/Tree%20Use%20Idealogy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tree Use Idealogy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming/React/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ReactJS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming/Snake/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Snake C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming/Booking%20API%20C%23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Booking API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming/GameServer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Game Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../programming/Milk%20App%20c%23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Milk Storage C#
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Claim
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-two-wall-scaling-law-on-16-gb-vram-60-gb-ram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The Two-Wall Scaling Law on 16 GB VRAM + 60 GB RAM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. The Two-Wall Scaling Law on 16 GB VRAM + 60 GB RAM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#complete-hardware-scaling-table-qwen4-35b-a3b-nvfp4-rtx-5080-16-gb-120w" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Complete Hardware Scaling Table (Qwen4-35B-A3B NVFP4, RTX 5080 16 GB, 120W)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-end-to-end-system-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. End-to-End System Architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-inside-the-engine-fork-cuhawkbasalt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Inside the Engine Fork (cuhawk/basalt)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Inside the Engine Fork (cuhawk/basalt)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pr-1-heterogeneous-slot-tiers-featslot-tiers-d42a0e5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PR 1: Heterogeneous --slot-tiers (feat/slot-tiers, d42a0e5)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pr-2-zero-recapture-lazy-pinned-host-kv-kvhostslabpool-750deaa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PR 2: Zero-Recapture Lazy Pinned Host KV (KvHostSlabPool, 750deaa)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pr-25-elastic-2-mib-vmm-idx_pooled-lazy-idle-slots-6336292" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PR 2.5: Elastic 2 MiB VMM idx_pooled + Lazy Idle Slots (6336292)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-inside-the-swarm-router-cuhawkbasalt-swarm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Inside the Swarm Router (cuhawk/basalt-swarm)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-verification-release-gate-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Verification &amp; Release-Gate Evidence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Verification &amp; Release-Gate Evidence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-cold-vs-cold-22-event-multi-agent-trace-seed42-disjoint-prompt_salt-0-leaked-cache-hits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Cold-vs-Cold 22-Event Multi-Agent Trace (seed=42, disjoint prompt_salt, 0 leaked cache hits)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#b-simultaneous-900k-450k-200k-live-needle-in-a-haystack-gate-1549874-live-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Simultaneous 900K + 450K + 200K Live Needle-in-a-Haystack Gate (1,549,874 Live Tokens)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c-kernel-parity-memory-safety-budget-recycling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. Kernel Parity, Memory Safety &amp; Budget Recycling
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-one-command-reproduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. One-Command Reproduction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-what-id-distrust-in-this-experiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. What I'd Distrust in This Experiment
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="629m-context-slots-at-3618-toks-on-one-16-gb-laptop-gpu">6.29M Context Slots at 361.8 tok/s on One 16 GB Laptop GPU<a class="headerlink" href="#629m-context-slots-at-3618-toks-on-one-16-gb-laptop-gpu" title="Permanent link">&para;</a></h1>
+<p><strong>Published:</strong> <code>2026-12-13</code> · <strong>Hardware:</strong> <code>NVIDIA GeForce RTX 5080 Laptop GPU (16,303 MiB VRAM, Blackwell sm_120, 120W)</code> + <code>AMD Ryzen AI 9 HX 370</code> + <code>60.9 GiB RAM</code> · <strong>Model:</strong> <code>Qwen4-35B-A3B-abliterated-NVFP4.basalt</code> (<code>32.02 GiB</code>) · <strong>Engine:</strong> <a href="https://github.com/cuhawk/basalt"><code>cuhawk/basalt</code></a> (<a href="https://github.com/cuhawk/basalt/tree/feat/slot-tiers"><code>feat/slot-tiers</code></a> <code>d42a0e5</code> + <a href="https://github.com/cuhawk/basalt/tree/feat/kv-host-slab-pool"><code>feat/kv-host-slab-pool</code></a> <code>6336292</code>, based on <code>jesdga95/basalt v0.7.3</code> <code>fc721de</code>) · <strong>Swarm Router:</strong> <a href="https://github.com/cuhawk/basalt-swarm"><code>cuhawk/basalt-swarm</code></a> (<code>bbc1b0f</code>) · <strong>Raw Artifacts:</strong> <a href="https://github.com/cuhawk/basalt-swarm/blob/main/bench/baseline.json"><code>baseline.json</code></a> · <a href="https://github.com/cuhawk/basalt-swarm/blob/main/bench/results_stock.json"><code>results_stock.json</code></a> · <a href="https://github.com/cuhawk/basalt-swarm/blob/main/bench/results_tiered_fork.json"><code>results_tiered_fork.json</code></a></p>
+<p><img alt="6.29M Context Slots at 361.8 tok/s on One 16 GB Laptop GPU" src="../assets/basalt_6m_hero_2x.png" /></p>
+<hr />
+<h2 id="claim">Claim<a class="headerlink" href="#claim" title="Permanent link">&para;</a></h2>
+<p>Running a real multi-agent coding swarm locally — where <strong>4 architects need full 1M-token repositories</strong>, <strong>2 reviewers hold 512K diffs</strong>, and <strong>4 fast tool callers fire parallel 256K loops</strong> — should be impossible on a single <strong>16 GB laptop GPU + 60 GB RAM</strong> serving a <strong>32 GiB MoE model</strong> (<code>Qwen4-35B-A3B NVFP4</code>). On stock <code>basalt v0.7.3</code>, <code>6×1M</code> falls off an <code>8.5 GiB</code> SSD expert-spill cliff at <strong><code>70.0 tok/s</code></strong>, and <code>8×1M</code> dies with an instant <strong>GPU OOM at boot</strong>.</p>
+<p>By combining three engine changes in C++/CUDA (<strong>heterogeneous <code>--slot-tiers</code></strong>, a <strong>fixed-directory lazy pinned host KV slab pool</strong>, and <strong>elastic <code>2 MiB</code> CUDA VMM backing for QSA <code>idx_pooled</code> landmarks</strong>) with a <strong>zero-copy OpenAI/Anthropic swarm router (<code>basalt-swarm</code>)</strong>, a single 16 GB RTX 5080 Laptop GPU boots <strong><code>4×1M + 2×512K + 4×256K</code> (<code>10</code> concurrent slots, <code>6,291,456</code> virtual tokens)</strong> with:</p>
+<ul>
+<li><strong><code>361.76 tok/s</code></strong> 10-way concurrent aggregate decode (<strong><code>5.17×</code></strong> faster than stock <code>6×1M</code>'s <code>70.0 tok/s</code>)</li>
+<li><strong><code>0.00 GiB</code> SSD expert spill</strong> (<code>6,469</code> GPU experts / <code>10.66 GiB</code> VRAM + <code>100%</code> of the complement page-locked in RAM)</li>
+<li><strong><code>9 / 9</code> (<code>100%</code>)</strong> verbatim needle-in-a-haystack recall <strong>simultaneously across live <code>900K</code> + <code>450K</code> + <code>200K</code> (<code>1,549,874</code> live tokens)</strong> with <code>8.405 GiB</code> lazy host KV in use (<code>99.7%</code> slab utilization), <strong><code>0</code> <code>pswpout</code> swap-out</strong>, <strong><code>0</code> CUDA Xid errors</strong>, and <strong><code>56.94 MiB</code></strong> router RSS</li>
+<li><strong><code>-92.7%</code> lower <code>256K</code> tool-runner p50 TTFT</strong> on stock <code>5×1M</code> (<code>68.64 s → 5.03 s</code>) and <strong><code>-28.6%</code> lower p95 TTFT</strong> on the 10-slot fork (<code>9.78 s → 6.98 s</code>) with <strong><code>24/24</code> (<code>100%</code>)</strong> valid OpenAI &amp; Anthropic tool calls and <strong><code>-1.62%</code></strong> decode overhead</li>
+</ul>
+<hr />
+<h2 id="1-the-two-wall-scaling-law-on-16-gb-vram-60-gb-ram">1. The Two-Wall Scaling Law on 16 GB VRAM + 60 GB RAM<a class="headerlink" href="#1-the-two-wall-scaling-law-on-16-gb-vram-60-gb-ram" title="Permanent link">&para;</a></h2>
+<p>Before touching a single line of CUDA, I swept stock <code>basalt v0.7.3</code> (<code>--kv nvfp4 --kv-resident 20480 --resident-experts</code>) live on the RTX 5080 to measure the exact per-slot memory cost:</p>
+<p>$$\text{VRAM/slot} \approx 0.16\text{ GiB} + 1.28\text{ GiB} \cdot \left(\frac{C}{1\text{M}}\right), \qquad \text{Host KV/slot} \approx 6.0\text{ GiB} \cdot \left(\frac{C}{1\text{M}}\right)$$</p>
+<p>That linear law immediately explains why <strong>neither static slot tiering nor lazy host KV works alone</strong>:</p>
+<ol>
+<li><strong>Why <code>--slot-tiers</code> alone fails:</strong> <code>4×1M + 2×512K + 4×256K</code> (<code>6.29M</code> virtual tokens) shrinks standing KV VRAM from <code>14.4 GiB</code> (instant GPU OOM) down to <code>9.28 GiB</code>, so the GPU survives boot — <em>but</em> eager host KV still pins <code>36.0 GiB</code> of host RAM <strong>before</strong> <code>resident_load</code> runs. Out of <code>~51 GiB</code> available RAM, <code>36.0 GiB</code> empty KV + <code>16.9 GiB</code> host experts = <code>52.9 GiB &gt; 51 GiB</code> → spills <strong><code>~8.5 GiB</code> of MoE experts to NVMe</strong>, collapsing throughput right back down to <code>~70 tok/s</code>.</li>
+<li><strong>Why lazy host slabs alone fail:</strong> Keeping uniform <code>10×1M</code> slots still allocates <code>14.4 GiB</code> of standing VRAM structures before a single token is generated → instant <strong>GPU OOM</strong> (<code>8×1M</code> already OOMs at <code>11.5 GiB</code>).</li>
+<li><strong>The hidden third cliff we hit live:</strong> Even <em>after</em> combining <code>--slot-tiers</code> + <code>--kv-host-lazy</code> eliminated <code>100%</code> of SSD spill, <code>10</code> static QSA <code>idx_pooled</code> landmark tables (<code>10 layers × 262,144 rows × 128 floats × 4 B = 1.28 GiB/1M</code>) still ate <strong><code>7.86 GiB</code> of empty VRAM</strong>! That left only <strong><code>816</code> GPU expert slots (<code>1.34 GiB</code>, 8%)</strong>, which forced <code>basalt</code>'s prompt path to shrink <code>prompt chunk auto</code> down to <strong><code>256</code> tokens</strong> (<code>665 tok/s</code> prefill — 22 minutes for one 900K prompt!).</li>
+</ol>
+<p>Moving <code>idx_pooled</code> and idle slots <code>1..9</code> onto Basalt's existing <code>2 MiB</code> CUDA VMM <code>KvArena</code> shattered that third wall completely.</p>
+<p><img alt="Breaking the 16 GB VRAM and 60 GB RAM Offload Cliff" src="../assets/basalt_6m_throughput_vram.png" /></p>
+<h3 id="complete-hardware-scaling-table-qwen4-35b-a3b-nvfp4-rtx-5080-16-gb-120w">Complete Hardware Scaling Table (<code>Qwen4-35B-A3B NVFP4</code>, RTX 5080 16 GB, 120W)<a class="headerlink" href="#complete-hardware-scaling-table-qwen4-35b-a3b-nvfp4-rtx-5080-16-gb-120w" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Configuration</th>
+<th style="text-align: left;">Slots (Virtual Context)</th>
+<th style="text-align: right;">GPU Experts</th>
+<th style="text-align: right;">Prompt Chunk</th>
+<th style="text-align: right;">SSD Expert Spill</th>
+<th style="text-align: right;">Aggregate Decode</th>
+<th style="text-align: left;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Stock <code>v0.7.3</code> · <code>8×1M</code> streamed</td>
+<td style="text-align: left;"><code>8</code> (<code>8.39M</code>)</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>GPU OOM</strong></td>
+<td style="text-align: left;">Fails at boot (<code>11.5 GiB</code> standing KV)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Stock <code>v0.7.3</code> · <code>6×1M</code> streamed</td>
+<td style="text-align: left;"><code>6</code> (<code>6.29M</code>)</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><code>8.50 GiB</code></td>
+<td style="text-align: right;"><code>70.0 tok/s</code></td>
+<td style="text-align: left;">SSD expert spill cliff</td>
+</tr>
+<tr>
+<td style="text-align: left;">Stock <code>v0.7.3</code> · <code>5×1M</code> streamed</td>
+<td style="text-align: left;"><code>5</code> (<code>5.24M</code>)</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><code>0.00 GiB</code></td>
+<td style="text-align: right;"><code>193.6 tok/s</code></td>
+<td style="text-align: left;"><code>3.3 GiB</code> free RAM; uniform slots</td>
+</tr>
+<tr>
+<td style="text-align: left;">Stock <code>v0.7.3</code> · <code>12×1M</code> elastic</td>
+<td style="text-align: left;"><code>12</code> (<code>12.58M</code>)</td>
+<td style="text-align: right;"><code>~7,900</code></td>
+<td style="text-align: right;">auto</td>
+<td style="text-align: right;"><code>0.00 GiB</code></td>
+<td style="text-align: right;"><code>364.0 tok/s</code></td>
+<td style="text-align: left;">Hard <code>1.49M</code> total live-token VRAM ceiling</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fork PR 1+2 (<code>--kv-host-lazy</code>, static <code>idx_pooled</code>)</td>
+<td style="text-align: left;"><code>10</code> (<code>6.29M</code>)</td>
+<td style="text-align: right;"><code>816</code> (<code>1.34 GiB</code>)</td>
+<td style="text-align: right;"><code>256</code> tok</td>
+<td style="text-align: right;"><code>0.00 GiB</code></td>
+<td style="text-align: right;"><code>203.2 tok/s</code></td>
+<td style="text-align: left;">Prefill choked to <code>665 t/s</code> (<code>22 min</code> / 900K)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fork PR 1+2 + Elastic VMM <code>idx_pooled</code> (direct)</strong></td>
+<td style="text-align: left;"><strong><code>10</code> (<code>6.29M</code>)</strong></td>
+<td style="text-align: right;"><strong><code>6,469</code> (<code>10.66 GiB</code>)</strong></td>
+<td style="text-align: right;"><strong><code>39,168</code> tok</strong></td>
+<td style="text-align: right;"><strong><code>0.00 GiB</code></strong></td>
+<td style="text-align: right;"><strong><code>318.3 tok/s</code></strong></td>
+<td style="text-align: left;"><code>6.29M</code> VRAM ceiling · <code>23.6 GiB</code> lazy host KV</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Full Stack: Fork + <code>basalt-swarm</code> (<code>tiered_fork</code>)</strong></td>
+<td style="text-align: left;"><strong><code>10</code> (<code>6.29M</code>)</strong></td>
+<td style="text-align: right;"><strong><code>6,469</code> (<code>10.66 GiB</code>)</strong></td>
+<td style="text-align: right;"><strong><code>39,168</code> tok</strong></td>
+<td style="text-align: right;"><strong><code>0.00 GiB</code></strong></td>
+<td style="text-align: right;"><strong><code>361.76 tok/s</code></strong></td>
+<td style="text-align: left;"><strong><code>5.17×</code> vs Stock <code>6×1M</code> · <code>56.9 MiB</code> RSS</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-end-to-end-system-architecture">2. End-to-End System Architecture<a class="headerlink" href="#2-end-to-end-system-architecture" title="Permanent link">&para;</a></h2>
+<p>Rather than bolting an external script onto an unmodified server or burying HTTP scheduling policies inside CUDA, the solution splits cleanly into two composable layers:</p>
+<p><img alt="End-to-End Architecture: Tiered Swarm Router + Zero-Recapture Lazy Slab Engine" src="../assets/basalt_6m_architecture.png" /></p>
+<hr />
+<h2 id="3-inside-the-engine-fork-cuhawkbasalt">3. Inside the Engine Fork (<code>cuhawk/basalt</code>)<a class="headerlink" href="#3-inside-the-engine-fork-cuhawkbasalt" title="Permanent link">&para;</a></h2>
+<h3 id="pr-1-heterogeneous-slot-tiers-featslot-tiers-d42a0e5">PR 1: Heterogeneous <code>--slot-tiers</code> (<code>feat/slot-tiers</code>, <code>d42a0e5</code>)<a class="headerlink" href="#pr-1-heterogeneous-slot-tiers-featslot-tiers-d42a0e5" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Parses <code>--slot-tiers 4x1m,2x512k,4x256k</code>, sorts capacities descending so <code>slot 0</code> (the solo session and shared RoPE owner) always holds the maximum context (<code>1,048,576</code>), and allocates each batch slot's QSA state strictly to <code>slot_cap[b]</code>.</li>
+<li>Fixes a latent mixed-tier bug in <code>batch_driver.hpp</code> (<code>decode_batch</code> and <code>decode_batch_stage0</code>) by adding <code>virtual int64_t slot_context() const</code> so per-segment bounds checks enforce each slot's own capacity instead of global <code>o.max_context</code>.</li>
+<li>Replaces FIFO head-of-line blocking in <code>serve/engine/slots.py</code> (<code>AdmissionQueue.may_go(..., max_free_cap)</code>) so a <code>256K</code> request never stalls behind a queued <code>1M</code> request waiting for a <code>1M</code> slot, and exposes <code>cap</code>, <code>tier</code>, and <code>reservation_class</code> (<code>guaranteed</code> vs <code>shared</code>) on <code>/slots</code>.</li>
+</ul>
+<h3 id="pr-2-zero-recapture-lazy-pinned-host-kv-kvhostslabpool-750deaa">PR 2: Zero-Recapture Lazy Pinned Host KV (<code>KvHostSlabPool</code>, <code>750deaa</code>)<a class="headerlink" href="#pr-2-zero-recapture-lazy-pinned-host-kv-kvhostslabpool-750deaa" title="Permanent link">&para;</a></h3>
+<p>Why couldn't we use <code>cuMemCreate(CU_MEM_LOCATION_TYPE_HOST)</code> VMM for host KV? On x86_64 PCIe Blackwell laptops, host-backed CUDA VMM is fragile and unmapped UVA addresses inside captured CUDA verify graphs trigger fatal Xid <code>CUDA_ERROR_ILLEGAL_ADDRESS</code> because QSA append kernels always write the authoritative host pool.</p>
+<p>Instead, <code>--kv-host-lazy</code> uses a <strong>fixed-address device chunk pointer directory</strong> (<code>uint8_t** host_chunks_dev</code>, just <code>4 KiB</code> VRAM per 1M QSA layer):</p>
+<ol>
+<li><strong>Load-order inversion:</strong> At startup, <code>qsa_state_init</code> pins <strong><code>0 B</code></strong> of host KV. <code>resident_load</code> runs next with the full <code>~48 GiB</code> free RAM and page-locks <strong><code>100%</code> of the MoE expert complement (<code>17.10 GiB</code>)</strong> — guaranteeing <strong><code>0.00 GiB</code> SSD spill</strong>. Only <em>after</em> experts and checkpoint buffers are pinned does <code>Engine::init_host_slab_pool()</code> / <code>refresh_host_slab_budget()</code> carve <code>KvHostSlabPool</code> from the remaining <code>pinnable_memory() - max(ram_reserve + 1.5 GiB, 3.5 GiB)</code> (<code>~23.55 GiB</code> ≈ <code>4.39M</code> live <code>nvfp4</code> tokens across 10 QSA layers).</li>
+<li><strong>64 MiB super-slabs → 2,048-cell (<code>1.125 MiB</code>) O(1) recycled sub-slabs:</strong> Every 512 blocks (<code>kKvHostChunkShift = 9</code>, <code>2,048</code> cells) is packed into a single 256-byte-aligned chunk containing K, V, and optional scale arrays (<code>chunk_arr_off[4]</code>). All streamed kernels (<code>kv_stream.cu</code>, <code>kv_q4.cu</code>, <code>kv_q8.cu</code>, <code>kv_k8v5.cu</code>, <code>qsa.cu</code>, <code>qsa_dec_fused_body.inc</code>, <code>prefill/kernels_body.inc</code>) index <code>host.chunks[blk &gt;&gt; 9]</code> directly — so <strong>growing a slot from chunk 0 → chunk 511 only updates <code>host_chunks_dev[ci]</code> and requires ZERO CUDA graph recapture</strong>.</li>
+<li><strong>Atomic growth + card-fenced recycling:</strong> <code>Engine::slot_kv_back()</code> acquires all missing chunks across all layers atomically (rolling back cleanly on <code>Status::Refused</code> so Basalt's conversation cache parks an idle slot and retries), while <code>Engine::slot_kv_trim()</code> drains and fences every GPU stream, resets <code>st.map</code>, zeroes <code>host_chunks_dev[keep..have)</code>, and returns sub-slabs to the lock-protected O(1) free list.</li>
+</ol>
+<h3 id="pr-25-elastic-2-mib-vmm-idx_pooled-lazy-idle-slots-6336292">PR 2.5: Elastic <code>2 MiB</code> VMM <code>idx_pooled</code> + Lazy Idle Slots (<code>6336292</code>)<a class="headerlink" href="#pr-25-elastic-2-mib-vmm-idx_pooled-lazy-idle-slots-6336292" title="Permanent link">&para;</a></h3>
+<p>When <code>--kv-host-lazy</code> is active alongside <code>--kv-resident 20480</code>:
+- Each slot's <code>20,480</code>-cell resident KV window (<code>~0.16 GiB</code>) and slot 0's shared RoPE table (<code>0.25 GiB</code>) stay static (<code>page_mul = 1</code>), preventing any cross-slot RoPE fault.
+- Each slot's 10 QSA layers interleave their <code>idx_pooled</code> rows (<code>1.28 GiB/1M</code>) inside ONE shared <code>QsaKvGroup</code> <code>KvArena</code> (<code>2 MiB</code> granules), and slots <code>1..9</code> lazy-map their own <code>0.16 GiB</code> state arena on first use (<code>slot_state_remap</code> runs <code>kv_stream_reset</code> to initialize <code>-1</code> page tables on first touch).
+- <strong>Result:</strong> Boot KV VRAM drops from <code>9.28 GiB → 0.42 GiB</code>. The freed <code>+8.8 GiB</code> flows straight into <code>xcache</code> (<code>816 → 6,469</code> GPU expert slots), prompt chunk size jumps <code>256 → 39,168</code> tokens, and <code>xcache</code>'s existing elastic tail dynamically yields <code>2 MiB</code> granules back to <code>idx_pooled</code> as contexts grow — with <code>100%</code> of the elastic tail mirrored in RAM so evicted experts <strong>still never hit SSD</strong>.</p>
+<hr />
+<h2 id="4-inside-the-swarm-router-cuhawkbasalt-swarm">4. Inside the Swarm Router (<code>cuhawk/basalt-swarm</code>)<a class="headerlink" href="#4-inside-the-swarm-router-cuhawkbasalt-swarm" title="Permanent link">&para;</a></h2>
+<p>Engine slots solve memory physics, but <strong>multi-agent contention is a scheduling problem</strong>: if 4 architects dump 50K-token prefills into Basalt at <code>t=0</code>, every 256K tool caller stalls behind their prompt loans even when idle 256K slots exist.</p>
+<p><a href="https://github.com/cuhawk/basalt-swarm"><code>basalt-swarm</code></a> (<code>Starlette</code> + <code>httpx</code> + <code>uvloop</code> + <code>orjson</code>) sits on <code>0.0.0.0:8081</code> in front of either stock <code>basalt</code> or our fork:
+- <strong>Zero-copy OpenAI &amp; Anthropic SSE passthrough:</strong> Never translates between <code>/v1/chat/completions</code>, <code>/v1/responses</code>, and <code>/v1/messages</code>; streams raw upstream bytes verbatim and propagates client disconnects mid-prefill or mid-stream.
+- <strong>Deterministic tier resolution:</strong> <code>X-Context-Tier</code> header → model alias (<code>qwen4:1m</code>, <code>qwen4:512k</code>, <code>qwen4:256k</code>, <code>qwen4:auto</code>) → sticky session history (85% promote / <code>&lt;50%</code> post-compaction demote) → exact Qwen4 BPE count via <code>/tokenize</code> + output reserve + Basalt's 8-token slack.
+- <strong>Two real bugs caught and fixed by live Phase 5 benchmarks:</strong>
+  1. <strong><code>TIERED_FORK</code> large-prefill guard (<code>scheduler.py</code>):</strong> In our first end-to-end fork benchmark, <code>256K</code> p50 TTFT unexpectedly regressed (<code>18.7 s → 96.9 s</code>) because <code>BackendMode.TIERED_FORK</code> wasn't invoking <code>_large_prefill_blocked</code> like <code>STOCK_STREAMED</code> and <code>STOCK_ELASTIC</code>. Adding that 2-line guard immediately dropped <code>256K</code> p95 TTFT to <strong><code>6.98 s</code> (<code>-28.6%</code> faster than direct fork)</strong>.
+  2. <strong>The <code>0.22 MiB</code> RSS spike (<code>tokenizer.py</code>):</strong> After processing simultaneous <code>900K + 450K + 200K</code> prompts (<code>7.2 MB</code> raw JSON), router RSS crossed our <code>&lt;100 MiB</code> gate at <code>100.22 MiB</code>. Root cause: <code>orjson.loads(resp.content)</code> on Basalt's <code>/tokenize</code> response materialized a <strong>900,000-element Python <code>list[int]</code> (<code>~35 MiB</code>)</strong> just to call <code>len(tokens)</code>. Replacing it with a 45-line streaming byte counter (<code>_StreamingTokensCounter</code>) over <code>64 KiB</code> chunks dropped post-1.55M-load router RSS from <strong><code>100.22 MiB → 56.94 MiB</code></strong> (<code>-43.3 MiB</code>).</p>
+<p><img alt="Swarm Tail-Latency Protection and Simultaneous 1.55M-Token Needle Proof" src="../assets/basalt_6m_needle_swarm.png" /></p>
+<hr />
+<h2 id="5-verification-release-gate-evidence">5. Verification &amp; Release-Gate Evidence<a class="headerlink" href="#5-verification-release-gate-evidence" title="Permanent link">&para;</a></h2>
+<h3 id="a-cold-vs-cold-22-event-multi-agent-trace-seed42-disjoint-prompt_salt-0-leaked-cache-hits">A. Cold-vs-Cold 22-Event Multi-Agent Trace (<code>seed=42</code>, disjoint <code>prompt_salt</code>, 0 leaked cache hits)<a class="headerlink" href="#a-cold-vs-cold-22-event-multi-agent-trace-seed42-disjoint-prompt_salt-0-leaked-cache-hits" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Backend Mode</th>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: right;">Direct Basalt</th>
+<th style="text-align: right;"><code>basalt-swarm</code></th>
+<th style="text-align: right;">Delta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Stock <code>5×1M</code> Streamed</td>
+<td style="text-align: left;"><code>256k</code> Tool-Runner <strong>p50 TTFT</strong></td>
+<td style="text-align: right;"><code>68.64 s</code></td>
+<td style="text-align: right;"><strong><code>5.03 s</code></strong></td>
+<td style="text-align: right;"><strong><code>-92.7%</code> (<code>13.6×</code>)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Stock <code>5×1M</code> Streamed</td>
+<td style="text-align: left;"><code>256k</code> Tool-Runner <strong>p95 TTFT</strong></td>
+<td style="text-align: right;"><code>76.39 s</code></td>
+<td style="text-align: right;"><strong><code>29.67 s</code></strong></td>
+<td style="text-align: right;"><strong><code>-61.2%</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Stock <code>12×1M</code> Elastic</td>
+<td style="text-align: left;"><code>512k</code> Reviewer <strong>p95 TTFT</strong></td>
+<td style="text-align: right;"><code>73.87 s</code></td>
+<td style="text-align: right;"><strong><code>23.43 s</code></strong></td>
+<td style="text-align: right;"><strong><code>-68.3%</code></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fork <code>4×1M+2×512K+4×256K</code></strong></td>
+<td style="text-align: left;"><strong>22-Event Trace Wall Time</strong></td>
+<td style="text-align: right;"><code>14.32 s</code></td>
+<td style="text-align: right;"><strong><code>15.05 s</code></strong></td>
+<td style="text-align: right;"><strong><code>6.2×</code> faster vs Stock <code>5×1M</code> (<code>93.3 s</code>)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fork <code>4×1M+2×512K+4×256K</code></strong></td>
+<td style="text-align: left;"><strong><code>256k</code> Tool-Runner p95 TTFT</strong></td>
+<td style="text-align: right;"><code>9.78 s</code></td>
+<td style="text-align: right;"><strong><code>6.98 s</code></strong></td>
+<td style="text-align: right;"><strong><code>-28.6%</code> (<code>10.9×</code> vs Stock <code>5×1M</code>)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fork <code>4×1M+2×512K+4×256K</code></strong></td>
+<td style="text-align: left;"><strong>Single-Stream Decode Overhead (512 tok)</strong></td>
+<td style="text-align: right;"><code>161.79 t/s</code></td>
+<td style="text-align: right;"><strong><code>164.41 t/s</code></strong></td>
+<td style="text-align: right;"><strong><code>-1.62%</code> (<code>≤5%</code> gate)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fork <code>4×1M+2×512K+4×256K</code></strong></td>
+<td style="text-align: left;"><strong>10-Way Concurrent Mixed Decode</strong></td>
+<td style="text-align: right;"><code>318.3 t/s</code></td>
+<td style="text-align: right;"><strong><code>361.76 t/s</code></strong></td>
+<td style="text-align: right;"><strong><code>5.17×</code> vs Stock <code>6×1M</code> (<code>70.0 t/s</code>)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fork <code>4×1M+2×512K+4×256K</code></strong></td>
+<td style="text-align: left;"><strong>Tool Calls / Errors / Router RSS</strong></td>
+<td style="text-align: right;"><code>24/24</code> · <code>0</code></td>
+<td style="text-align: right;"><strong><code>24/24</code> · <code>0</code> · <code>53.3 MiB</code></strong></td>
+<td style="text-align: right;"><strong>100% parity</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="b-simultaneous-900k-450k-200k-live-needle-in-a-haystack-gate-1549874-live-tokens">B. Simultaneous <code>900K + 450K + 200K</code> Live Needle-in-a-Haystack Gate (<code>1,549,874</code> Live Tokens)<a class="headerlink" href="#b-simultaneous-900k-450k-200k-live-needle-in-a-haystack-gate-1549874-live-tokens" title="Permanent link">&para;</a></h3>
+<p>All three contexts were held <strong>simultaneously active</strong> across <code>Slot 1 (1M)</code>, <code>Slot 5 (512K)</code>, and <code>Slot 7 (256K)</code> at <code>temperature=0.0</code>, with 3 unique passphrases embedded at 10%, 50%, and 90% depth in each haystack:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Slot Tier</th>
+<th style="text-align: right;">Live Context</th>
+<th style="text-align: left;">Needles Recalled (10% / 50% / 90%)</th>
+<th style="text-align: right;">Warm Concurrent Turn 2</th>
+<th style="text-align: right;">Cached Tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>1M</code> · Slot 1</td>
+<td style="text-align: right;"><code>899,938</code> tok</td>
+<td style="text-align: left;"><strong><code>3 / 3</code></strong> (<code>cobalt-otter-7419</code>, <code>amber-falcon-3826</code>, <code>crimson-lynx-9154</code>)</td>
+<td style="text-align: right;"><strong><code>2.70 s</code></strong></td>
+<td style="text-align: right;"><code>899,938 / 899,968</code> (<code>100.0%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>512K</code> · Slot 5</td>
+<td style="text-align: right;"><code>449,975</code> tok</td>
+<td style="text-align: left;"><strong><code>3 / 3</code></strong> (<code>velvet-heron-6203</code>, <code>quartz-badger-1948</code>, <code>indigo-osprey-5572</code>)</td>
+<td style="text-align: right;"><strong><code>2.70 s</code></strong></td>
+<td style="text-align: right;"><code>450,002 / 450,007</code> (<code>100.0%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>256K</code> · Slot 7</td>
+<td style="text-align: right;"><code>199,961</code> tok</td>
+<td style="text-align: left;"><strong><code>3 / 3</code></strong> (<code>silver-marten-8301</code>, <code>copper-wren-4617</code>, <code>emerald-stoat-2789</code>)</td>
+<td style="text-align: right;"><strong><code>2.77 s</code></strong></td>
+<td style="text-align: right;"><code>199,988 / 199,993</code> (<code>100.0%</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>256K</code> · Sidecar Tool</td>
+<td style="text-align: right;"><code>read_file</code></td>
+<td style="text-align: left;">Fired concurrently with all 3 warm Turn 2 queries</td>
+<td style="text-align: right;"><strong><code>2.78 s</code></strong></td>
+<td style="text-align: right;"><code>valid_tool_call = True</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Live system invariants at peak <code>1.55M</code>-token residency:</strong> <code>host_kv</code> = <code>8.405 GiB</code> in use / <code>8.429 GiB</code> committed / <code>23.545 GiB</code> budget (<code>99.7%</code> slab utilization), <strong><code>0.00 GiB</code> SSD spill</strong>, <code>15,098 / 16,303 MiB</code> VRAM (<code>&gt;1.2 GiB</code> headroom), <strong><code>0</code> <code>pswpout</code> swap-out</strong>, <strong><code>0</code> CUDA Xid errors</strong>, <strong><code>56.94 MiB</code></strong> router RSS.</p>
+<h3 id="c-kernel-parity-memory-safety-budget-recycling">C. Kernel Parity, Memory Safety &amp; Budget Recycling<a class="headerlink" href="#c-kernel-parity-memory-safety-budget-recycling" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>kv_host_slab_parity</code> under <code>compute-sanitizer --tool memcheck</code>:</strong> <strong>PASS (<code>ERROR SUMMARY: 0 errors</code>)</strong> across <code>nvfp4</code>, <code>q4_0</code>, <code>int8</code>, <code>fp16</code>, <code>k8v5</code>, CUDA graph dynamic chunk growth without recapture, <code>conversation_snapshot</code> chunked roundtrips, and elastic grouped <code>idx_pooled</code> lazy remap.</li>
+<li><strong>26,000-token real-model CLI greedy parity</strong> (<code>--max-context 65536 --kv nvfp4 --kv-resident 20480 --expert-cache 2000 --adapt-swaps 0 --spec 4 --temperature 0 --max-new 64</code>, spanning 13 host chunks + CLOCK eviction + PCIe streaming misses): <strong>bitwise identical 64 output tokens</strong> between eager and <code>--kv-host-lazy</code>.</li>
+<li><strong>Tight-budget (<code>--kv-host-budget-mib 256</code>) park &amp; slab recycling:</strong> 5 sequential ~10K-token sessions kept <code>committed_gib</code> flat at <code>0.246 GiB</code> (zero new super-slab allocations) while parking and verbatim-resuming Session 0 (<code>SESSION_TOKEN_0_KEY_0</code>).</li>
+<li><strong>Automated suites:</strong> <code>kv_stream_parity</code>, <code>conversation_snapshot_test</code> (<code>3,835</code> checks), <code>kv_k8v5_parity</code>, <code>kv_nvfp4_parity</code>, <code>qsa_dec_fused_parity</code>, <code>qsa_seg_parity</code>, <code>flag_rules_test</code>, <code>serve/tests</code> (<code>242</code> Python tests), all 4 Basalt hygiene scripts, and <code>basalt-swarm</code> (<code>46/46</code> pytest, <code>0</code> ruff, <code>0</code> mypy).</li>
+</ul>
+<hr />
+<h2 id="6-one-command-reproduction">6. One-Command Reproduction<a class="headerlink" href="#6-one-command-reproduction" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># 1. Build forked Basalt (Blackwell sm_120) and launch 4×1M + 2×512K + 4×256K with 0.00 GiB SSD spill</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>feat/kv-host-slab-pool<span class="w"> </span>https://github.com/cuhawk/basalt.git<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>basalt
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>cmake<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-G<span class="w"> </span>Ninja<span class="w"> </span>-DBASALT_MODELS<span class="o">=</span>qwen4exp<span class="w"> </span>-DCMAKE_CUDA_ARCHITECTURES<span class="o">=</span>120a<span class="w"> </span>-DBUILD_TESTING<span class="o">=</span>ON<span class="w"> </span>-DWERROR<span class="o">=</span>ON
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>-j<span class="w"> </span><span class="k">$(</span>nproc<span class="k">)</span><span class="w"> </span>--target<span class="w"> </span>basalt<span class="w"> </span>kv_host_slab_parity
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>compute-sanitizer<span class="w"> </span>--tool<span class="w"> </span>memcheck<span class="w"> </span>./build/kv_host_slab_parity
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>./bin/basalt<span class="w"> </span>serve<span class="w"> </span>/path/to/Qwen4-35B-A3B-abliterated-NVFP4.basalt<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span>--host<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>--port<span class="w"> </span><span class="m">18081</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">  </span>--slot-tiers<span class="w"> </span>4x1m,2x512k,4x256k<span class="w"> </span>--kv<span class="w"> </span>nvfp4<span class="w"> </span>--kv-resident<span class="w"> </span><span class="m">20480</span><span class="w"> </span>--kv-host-lazy<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span>--conversation-cache-disk-mib<span class="w"> </span><span class="m">32768</span><span class="w"> </span>--resident-experts
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="c1"># 2. Launch basalt-swarm on 0.0.0.0:8081 and watch the live TUI</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/cuhawk/basalt-swarm.git<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>basalt-swarm
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>uv<span class="w"> </span>sync<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span>-v
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>uv<span class="w"> </span>run<span class="w"> </span>basalt-swarm<span class="w"> </span>serve<span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8081</span><span class="w"> </span>--upstream<span class="w"> </span>http://127.0.0.1:18081<span class="w"> </span>--model<span class="w"> </span>qwen4
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>uv<span class="w"> </span>run<span class="w"> </span>basalt-swarm<span class="w"> </span>top<span class="w"> </span>--url<span class="w"> </span>http://127.0.0.1:8081
+</code></pre></div>
+<hr />
+<h2 id="7-what-id-distrust-in-this-experiment">7. What I'd Distrust in This Experiment<a class="headerlink" href="#7-what-id-distrust-in-this-experiment" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Virtual vs. physical live-token ceiling (<code>6.29M</code> vs <code>~4.39M</code>):</strong> All <code>10</code> slots (<code>6,291,456</code> tokens) fit in the VRAM elastic ceiling (<code>idx_pooled</code>), <em>not</em> simultaneously at 100% fill in host RAM on a 60 GB machine. After <code>17.1 GiB</code> locked host experts + <code>2.7 GiB</code> checkpoint pool + <code>3.5 GiB</code> OS RAM floor, <code>KvHostSlabPool</code> holds <strong><code>~23.55 GiB</code> (<code>~4.39M</code> simultaneous live <code>nvfp4</code> tokens)</strong> in RAM; exceeding <code>~4.4M</code> live tokens cleanly triggers Basalt's NVMe conversation parking (<code>--conversation-cache-disk-mib 32768</code>) rather than swapping or spilling experts.</li>
+<li><strong>Disk-cache hit on <code>450K</code> &amp; <code>200K</code> in Run 2 of the needle gate:</strong> In our first needle run (cold disk cache), <code>200K + 450K + 900K</code> took <code>24.6 s</code>, <code>95.2 s</code>, and <code>276.9 s</code> (<code>277.2 s</code> total wall, <code>9/9</code> recall). In the post-RSS-fix second run saved to <code>results_tiered_fork.json</code>, Basalt's <code>--conversation-cache-disk-mib 32768</code> automatically restored the <code>200K</code> and <code>450K</code> haystacks from NVMe into lazy host slabs in <strong><code>1.2 s</code> and <code>2.5 s</code></strong> while prefilling <code>900K</code> cold in <strong><code>169.6 s</code></strong> (<code>~5,306 tok/s</code>). That inadvertently proved full-scale disk-snapshot restore at <code>450K</code>/<code>200K</code>, so do not misread <code>1.2 s</code>/<code>2.5 s</code> as cold prefill times! (All <code>results_tiered_fork.json</code> Part 1 trace benchmarks used disjoint <code>prompt_salt</code> and cold restarts with <strong>0</strong> disk cache hits.)</li>
+<li><strong>Scope:</strong> Tested on a single Blackwell <code>sm_120</code> GPU (<code>qwen4exp</code> NVFP4 pack). Multi-GPU layer splits and upstream <code>main</code> rebases beyond <code>v0.7.3</code> (<code>fc721de</code>) remain to be validated before upstream merge.</li>
+</ol>
+<hr />
+<p><a class="md-button md-button--primary" href="https://github.com/cuhawk/basalt-swarm">View <code>basalt-swarm</code> on GitHub</a>
+<a class="md-button" href="https://github.com/cuhawk/basalt/tree/feat/kv-host-slab-pool">View <code>basalt</code> Fork (<code>feat/kv-host-slab-pool</code>)</a>
+<a class="md-button" href="https://github.com/cuhawk/basalt-swarm/blob/main/bench/results_tiered_fork.json">Inspect Raw Benchmark JSON</a></p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/cuhawk" target="_blank" rel="noopener" title="GitHub (cuhawk)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://x.com/DandothiSoural" target="_blank" rel="noopener" title="X (@DandothiSoural)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M357.2 48h70.6L273.6 224.2 455 464H313L201.7 318.6 74.5 464H3.8l164.9-188.5L-5.2 48h145.6l100.5 132.9zm-24.8 373.8h39.1L119.1 88h-42z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://huggingface.co/datasets/cuhawk17/core-ai-systems-benchmarks" target="_blank" rel="noopener" title="Hugging Face (cuhawk17)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M448 205.8c-14.8 9.8-31.8 17.7-49.5 24-47 16.8-108.7 26.2-174.5 26.2s-127.6-9.5-174.5-26.2c-17.6-6.3-34.7-14.2-49.5-24V288c0 44.2 100.3 80 224 80s224-35.8 224-80zm0-77.8V80c0-44.2-100.3-80-224-80S0 35.8 0 80v48c0 44.2 100.3 80 224 80s224-35.8 224-80m-49.5 261.8C351.6 406.5 289.9 416 224 416s-127.6-9.5-174.5-26.2c-17.6-6.3-34.7-14.2-49.5-24V432c0 44.2 100.3 80 224 80s224-35.8 224-80v-66.2c-14.8 9.8-31.8 17.7-49.5 24"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.linkedin.com/in/souralcuhawk/" target="_blank" rel="noopener" title="LinkedIn (Soural Dandothi)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://hackerone.com/cuhawk" target="_blank" rel="noopener" title="HackerOne (#3 All-Time Netlify)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M256 0c4.6 0 9.2 1 13.4 2.9l188.4 79.9c22 9.3 38.4 31 38.3 57.2-.5 99.2-41.3 280.7-213.6 363.2-16.7 8-36.1 8-52.8 0C57.3 420.7 16.6 239.2 16.1 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.9 1 251.4 0 256 0m0 66.8v378.1c138-66.8 175.1-214.8 176-303.4L256 66.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://sourald.com/feed.xml" target="_blank" rel="noopener" title="RSS Feed (Lab Notes)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M0 64c0-17.7 14.3-32 32-32 229.8 0 416 186.2 416 416 0 17.7-14.3 32-32 32s-32-14.3-32-32C384 253.6 226.4 96 32 96 14.3 96 0 81.7 0 64m0 352a64 64 0 1 1 128 0 64 64 0 1 1-128 0m32-256c159.1 0 288 128.9 288 288 0 17.7-14.3 32-32 32s-32-14.3-32-32c0-123.7-100.3-224-224-224-17.7 0-32-14.3-32-32s14.3-32 32-32"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:soural@sourald.com" target="_blank" rel="noopener" title="Email (soural@sourald.com)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.top", "navigation.sections", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

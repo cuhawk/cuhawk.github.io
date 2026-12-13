@@ -64,6 +64,7 @@
   
   
   
+  
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Soural D · AI & Offensive Security" />
   <meta property="og:title" content="Home · Soural D · AI & Offensive Security" />
@@ -580,6 +581,34 @@
     
   
     All Lab Notes (RSS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notes/basalt-6m-context-16gb-rtx5080/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.29M Context Slots at 361.8 tok/s on 16 GB VRAM
   
 
     
@@ -2243,6 +2272,9 @@
 <p>Every number in these posts was measured on that box. Where a result was later retracted, I have said so and left the retraction in.</p>
 <h2 id="posts">Posts<a class="headerlink" href="#posts" title="Permanent link">&para;</a></h2>
 <ul>
+<li>
+<p><strong><a href="../notes/basalt-6m-context-16gb-rtx5080/">6.29M Context Slots at 361.8 tok/s on One 16 GB Laptop GPU</a></strong> — <code>4×1M + 2×512K + 4×256K</code> concurrent serving of <code>Qwen4-35B-A3B NVFP4</code> (<code>32 GiB</code>) on a 16 GB RTX 5080 Laptop (<code>5.17×</code> vs stock <code>6×1M</code>, <code>0.00 GiB</code> SSD spill, <code>9/9</code> simultaneous needles @ <code>900K+450K+200K</code>) via <code>--slot-tiers</code>, lazy pinned host KV slabs, elastic VMM <code>idx_pooled</code>, and <code>basalt-swarm</code>.</p>
+</li>
 <li>
 <p><strong><a href="deepseek-v4-flash/">DeepSeek-V4-Flash at 14 tok/s</a></strong> — a 79 GiB MoE model on 16 GB of VRAM, from 7.1 to 14.05 tok/s. Expert pruning as a residency lever rather than an arithmetic one, why PCIe expert streaming is dead on this hardware, and the accounting artifact I chased for a week.</p>
 </li>

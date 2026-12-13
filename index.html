@@ -62,6 +62,7 @@
   
   
   
+  
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Soural D · AI & Offensive Security" />
   <meta property="og:title" content="Soural D · AI & Offensive Security" />
@@ -680,6 +681,34 @@
     
   
     All Lab Notes (RSS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="notes/basalt-6m-context-16gb-rtx5080/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.29M Context Slots at 361.8 tok/s on 16 GB VRAM
   
 
     
@@ -2314,6 +2343,7 @@ Go · Python · TypeScript · Kubernetes / Cilium / SPIFFE · OAuth 2.1 · MCP S
 <h2 id="applied-ai-systems-lab-reproducible-core-ai-research">Applied AI Systems Lab (Reproducible Core AI Research)<a class="headerlink" href="#applied-ai-systems-lab-reproducible-core-ai-research" title="Permanent link">&para;</a></h2>
 <p>Alongside security engineering, I run an independent <strong>Applied AI Systems Lab</strong> focused on consumer-GPU inference economics, coding-agent context profiling, durable agent execution, GRPO/RLVR post-training, and evaluation integrity. The notes link to measurements, reproduction steps and upstream changes.</p>
 <ul>
+<li><strong><a href="notes/basalt-6m-context-16gb-rtx5080/">Lab Note 10: 6.29M Context Slots at 361.8 tok/s on One 16 GB Laptop GPU</a></strong> — <code>4×1M + 2×512K + 4×256K</code> multi-agent serving (<code>5.17×</code> vs stock <code>6×1M</code>, <code>0.00 GiB</code> SSD spill, <code>9/9</code> simultaneous needles @ <code>900K+450K+200K</code>) via <a href="https://github.com/cuhawk/basalt/tree/feat/kv-host-slab-pool"><code>cuhawk/basalt</code></a> + <a href="https://github.com/cuhawk/basalt-swarm"><code>cuhawk/basalt-swarm</code></a> (<code>56.9 MiB</code> RSS).</li>
 <li><strong><a href="notes/rtx5080-27b-offload-cliff-and-kv-audit/">Lab Note 1: RTX 5080 16 GB Offload Cliff &amp; <code>llama.cpp</code> KV Audit</a></strong> — Live <code>Qwen3.8-27B</code> sweep (<code>-62.0%</code> decode collapse when spilling just 8 layers) + <code>&lt;think&gt;</code> reinjection penalty (<code>6.7×</code> re-evaluated tokens/turn).</li>
 <li><strong><a href="notes/coding-agent-context-waste-ctx-profiler/">Lab Note 2: Coding-Agent Context Waste (<code>ctx-profiler</code>)</a></strong> — Exact MECE attribution across <code>8.5M</code> multi-agent tokens (<code>56.84%</code> avoidable waste, <code>-61.65%</code> under compaction).</li>
 <li><strong><a href="notes/agent-chaos-and-doc-hierarchy-rag/">Lab Note 3: 240-Kill <code>SIGKILL</code> Agent Chaos &amp; Hierarchical RAG</a></strong> — <code>160</code> naive vs <code>80</code> uncoordinated vs <code>0</code> WAL-journal duplicate side effects, plus <code>0.5208 → 1.0000</code> Recall@5 document-hierarchy ablation.</li>
@@ -2370,6 +2400,11 @@ Go · Python · TypeScript · Kubernetes / Cilium / SPIFFE · OAuth 2.1 · MCP S
 </tr>
 </thead>
 <tbody>
+<tr>
+<td style="text-align: left;"><strong><a href="https://github.com/cuhawk/basalt-swarm"><code>basalt-swarm</code></a></strong> &amp; <strong><a href="https://github.com/cuhawk/basalt/tree/feat/kv-host-slab-pool"><code>basalt</code> Fork</a></strong></td>
+<td style="text-align: left;">Multi-Agent Tiered Context Serving (CUDA + Python)</td>
+<td style="text-align: left;"><code>4×1M + 2×512K + 4×256K</code> (<code>6.29M</code> slots) on 16 GB RTX 5080 · <code>361.8 tok/s</code> (<code>5.17×</code>) · <code>0.00 GiB</code> SSD spill · <code>9/9</code> live needles @ <code>900K+450K+200K</code> · <code>0</code> memcheck errors · <code>46</code> pytest</td>
+</tr>
 <tr>
 <td style="text-align: left;"><strong><a href="https://github.com/cuhawk/MCPShield">MCPShield</a></strong></td>
 <td style="text-align: left;">Zero-Trust MCP &amp; Streamable HTTP Proxy</td>

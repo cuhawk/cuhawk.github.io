@@ -64,6 +64,7 @@
   
   
   
+  
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Soural D · AI & Offensive Security" />
   <meta property="og:title" content="Evidence · Soural D · AI & Offensive Security" />
@@ -580,6 +581,34 @@
     
   
     All Lab Notes (RSS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notes/basalt-6m-context-16gb-rtx5080/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.29M Context Slots at 361.8 tok/s on 16 GB VRAM
   
 
     
@@ -2331,6 +2360,12 @@
 </thead>
 <tbody>
 <tr>
+<td style="text-align: left;"><strong><a href="https://github.com/cuhawk/basalt-swarm"><code>cuhawk/basalt-swarm</code></a></strong> + <strong><a href="https://github.com/cuhawk/basalt/tree/feat/kv-host-slab-pool"><code>cuhawk/basalt</code></a></strong></td>
+<td style="text-align: left;">Tiered <code>--slot-tiers</code> + lazy pinned <code>KvHostSlabPool</code> + elastic VMM <code>idx_pooled</code> CUDA fork &amp; zero-copy OpenAI/Anthropic swarm router</td>
+<td style="text-align: left;"><strong><code>46</code> pytest</strong> (<code>0</code> ruff/mypy) · <code>kv_host_slab_parity</code> (<strong><code>0</code> <code>compute-sanitizer memcheck</code> errors</strong>) · <code>242</code> <code>serve/tests</code> · <code>26K</code>-tok bitwise CLI greedy parity</td>
+<td style="text-align: left;"><code>4×1M+2×512K+4×256K</code> (<code>6.29M</code> slots) on 16 GB RTX 5080: <strong><code>361.76 tok/s</code></strong> (<code>5.17×</code> vs stock <code>6×1M</code>), <strong><code>0.00 GiB</code> SSD spill</strong>, <strong><code>9/9</code></strong> simultaneous needles @ <code>900K+450K+200K</code>, <code>56.9 MiB</code> RSS · <a href="https://github.com/cuhawk/basalt-swarm/blob/main/bench/results_tiered_fork.json"><code>results_tiered_fork.json</code></a></td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong><a href="https://github.com/cuhawk/ctx-profiler"><code>cuhawk/ctx-profiler</code></a></strong> (<code>v0.1.1</code>)</td>
 <td style="text-align: left;">Multi-agent coding-session token profiler, <code>gemini-cli</code> parser, compaction simulator, stdio MCP server &amp; agent skill</td>
 <td style="text-align: left;"><strong><code>58</code> pytest in suite</strong> · exact MECE integer token-sum invariant</td>
@@ -2382,6 +2417,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td style="text-align: left;"><strong>6.29M Tiered Context Serving &amp; 1.55M Live Needle Gate</strong></td>
+<td style="text-align: left;"><code>RTX 5080 Laptop 16 GB (sm_120)</code> + <code>60.9 GiB RAM</code> · <code>cuhawk/basalt</code> (<code>v0.7.3</code> + <code>feat/kv-host-slab-pool</code>) + <code>basalt-swarm</code></td>
+<td style="text-align: left;"><code>4×1M+2×512K+4×256K</code> at <strong><code>361.76 tok/s</code></strong> (<code>5.17×</code> vs stock <code>6×1M</code>), <strong><code>0.00 GiB</code> SSD spill</strong>, <code>6,469</code> GPU experts, <strong><code>9/9</code></strong> verbatim needles @ <code>900K+450K+200K</code>, <code>0</code> swap, <code>0</code> Xid</td>
+<td style="text-align: left;"><a href="../notes/basalt-6m-context-16gb-rtx5080/">Read Note →</a></td>
+</tr>
 <tr>
 <td style="text-align: left;"><strong>27B Offload Cliff Sweep</strong></td>
 <td style="text-align: left;"><code>RTX 5080 Laptop 16 GB (sm_120)</code> · <code>llama.cpp b12167 (240d68fcf)</code></td>

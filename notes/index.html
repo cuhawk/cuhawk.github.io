@@ -18,7 +18,7 @@
         <link rel="prev" href="..">
       
       
-        <link rel="next" href="aegismesh-ebpf-fileguard-sarif/">
+        <link rel="next" href="basalt-6m-context-16gb-rtx5080/">
       
       
         
@@ -61,6 +61,7 @@
 
     
     
+  
   
   
   
@@ -649,6 +650,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#10-629m-context-slots-at-3618-toks-on-one-16-gb-laptop-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 6.29M Context Slots at 361.8 tok/s on One 16 GB Laptop GPU
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#9-compiling-tetragon-ebpf-credential-file-guards-sarif-210-gates-plus-fixing-denylist-bypass-and-fifo-hangs-in-nuclei" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -773,6 +785,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="basalt-6m-context-16gb-rtx5080/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.29M Context Slots at 361.8 tok/s on 16 GB VRAM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2320,6 +2360,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#10-629m-context-slots-at-3618-toks-on-one-16-gb-laptop-gpu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. 6.29M Context Slots at 361.8 tok/s on One 16 GB Laptop GPU
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#9-compiling-tetragon-ebpf-credential-file-guards-sarif-210-gates-plus-fixing-denylist-bypass-and-fifo-hangs-in-nuclei" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2469,6 +2520,9 @@
 </ul>
 <hr />
 <h2 id="december-2026">December 2026<a class="headerlink" href="#december-2026" title="Permanent link">&para;</a></h2>
+<h3 id="10-629m-context-slots-at-3618-toks-on-one-16-gb-laptop-gpu">10. <a href="basalt-6m-context-16gb-rtx5080/">6.29M Context Slots at 361.8 tok/s on One 16 GB Laptop GPU</a><a class="headerlink" href="#10-629m-context-slots-at-3618-toks-on-one-16-gb-laptop-gpu" title="Permanent link">&para;</a></h3>
+<p><strong>Date:</strong> <code>2026-12-13</code> · <strong>Hardware:</strong> <code>NVIDIA RTX 5080 Laptop 16 GB (sm_120)</code> + <code>60.9 GiB RAM</code> · <strong>Repos:</strong> <a href="https://github.com/cuhawk/basalt-swarm"><code>basalt-swarm</code></a> · <a href="https://github.com/cuhawk/basalt/tree/feat/kv-host-slab-pool"><code>basalt</code> (<code>feat/slot-tiers</code> + <code>feat/kv-host-slab-pool</code>)</a> · <strong>Raw JSON:</strong> <a href="https://github.com/cuhawk/basalt-swarm/blob/main/bench/results_tiered_fork.json"><code>results_tiered_fork.json</code></a></p>
+<p>Heterogeneous <code>--slot-tiers 4x1m,2x512k,4x256k</code>, a zero-recapture lazy pinned host KV slab pool (<code>KvHostSlabPool</code>), elastic <code>2 MiB</code> CUDA VMM QSA <code>idx_pooled</code> backing (<code>816 → 6,469</code> GPU experts), and a <code>56.9 MiB</code> zero-copy OpenAI/Anthropic swarm router run <code>10</code> concurrent tiered slots (<code>6.29M</code> virtual tokens) at <strong><code>361.76 tok/s</code></strong> (<code>5.17×</code> vs stock <code>6×1M</code>'s <code>70.0 t/s</code>) with <strong><code>0.00 GiB</code> SSD spill</strong>, <strong><code>9/9</code></strong> verbatim needle recall simultaneously at <strong><code>900K + 450K + 200K</code></strong>, <strong><code>0</code> memcheck errors</strong>, <strong><code>0</code> swap-out</strong>, and <strong><code>0</code> CUDA Xid errors</strong>.</p>
 <h3 id="9-compiling-tetragon-ebpf-credential-file-guards-sarif-210-gates-plus-fixing-denylist-bypass-and-fifo-hangs-in-nuclei">9. <a href="aegismesh-ebpf-fileguard-sarif/">Compiling Tetragon eBPF Credential-File Guards &amp; SARIF 2.1.0 Gates — Plus Fixing Denylist Bypass and FIFO Hangs in Nuclei</a><a class="headerlink" href="#9-compiling-tetragon-ebpf-credential-file-guards-sarif-210-gates-plus-fixing-denylist-bypass-and-fifo-hangs-in-nuclei" title="Permanent link">&para;</a></h3>
 <p><strong>Date:</strong> <code>2026-12-10</code> · <strong>Release:</strong> <a href="https://github.com/cuhawk/AegisMesh/releases/tag/v1.1.0">AegisMesh v1.1.0</a> · <strong>Upstream PR:</strong> <a href="https://github.com/projectdiscovery/nuclei/pull/8732">projectdiscovery/nuclei#8732</a></p>
 <p>Adds Tetragon <code>security_file_open</code> eBPF <code>fileGuard</code> policies (<code>96/96</code> hostile mutations caught, pinned Tetragon v1.5.0 CRD validated) and native SARIF 2.1.0 prover/drift export (<code>AEGIS-001</code>..<code>AEGIS-010</code>, <code>AEGIS-DRIFT-001</code>) in AegisMesh v1.1.0 — plus upstream Nuclei <code>file</code>-protocol denylist precedence and FIFO hang prevention (<code>go test -race</code> green).</p>

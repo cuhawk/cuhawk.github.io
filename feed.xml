@@ -5,8 +5,15 @@
     <link>https://sourald.com/notes/</link>
     <description>Reproducible Core AI systems experiments across consumer-GPU LLM inference, coding-agent context economics, durable execution, GRPO/RLVR post-training, and retrieval evaluation.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 10 Dec 2026 18:18:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 16:40:00 GMT</lastBuildDate>
     <atom:link href="https://sourald.com/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>6.29M Context Slots at 361.8 tok/s on One 16 GB Laptop GPU</title>
+      <link>https://sourald.com/notes/basalt-6m-context-16gb-rtx5080/</link>
+      <guid>https://sourald.com/notes/basalt-6m-context-16gb-rtx5080/</guid>
+      <pubDate>Sun, 13 Dec 2026 16:40:00 GMT</pubDate>
+      <description>Heterogeneous --slot-tiers (4x1M+2x512K+4x256K), zero-recapture lazy pinned host KV slabs (KvHostSlabPool), elastic 2 MiB VMM idx_pooled backing (816 to 6,469 GPU experts), and the 56.9 MiB basalt-swarm router reach 361.76 tok/s aggregate (5.17x vs stock 6x1M) with 0.00 GiB SSD spill and 9/9 simultaneous live needle recall at 900K+450K+200K on a single 16 GB RTX 5080 Laptop GPU.</description>
+    </item>
     <item>
       <title>Compiling Tetragon eBPF Credential-File Guards &amp; SARIF 2.1.0 Gates — Plus Fixing Denylist Bypass and FIFO Hangs in Nuclei</title>
       <link>https://sourald.com/notes/aegismesh-ebpf-fileguard-sarif/</link>
