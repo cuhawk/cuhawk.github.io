@@ -6,6 +6,8 @@ Every number in these posts was measured on that box. Where a result was later r
 
 ## Posts
 
+- **[6.29M Context Slots at 361.8 tok/s on One 16 GB Laptop GPU](../notes/basalt-6m-context-16gb-rtx5080.md)** — `4×1M + 2×512K + 4×256K` concurrent serving of `Qwen4-35B-A3B NVFP4` (`32 GiB`) on a 16 GB RTX 5080 Laptop (`5.17×` vs stock `6×1M`, `0.00 GiB` SSD spill, `9/9` simultaneous needles @ `900K+450K+200K`) via `--slot-tiers`, lazy pinned host KV slabs, elastic VMM `idx_pooled`, and `basalt-swarm`.
+
 - **[DeepSeek-V4-Flash at 14 tok/s](deepseek-v4-flash.md)** — a 79 GiB MoE model on 16 GB of VRAM, from 7.1 to 14.05 tok/s. Expert pruning as a residency lever rather than an arithmetic one, why PCIe expert streaming is dead on this hardware, and the accounting artifact I chased for a week.
 
 - **[Qwen3.8-27B at 127k context](qwen38-27b-16gb.md)** — a 27B hybrid MoE with a 126,976-token context in 16 GB, two warm agentic sessions, and a 36x session-switch speedup that came down to one missing flag.

@@ -19,6 +19,7 @@ Go · Python · TypeScript · Kubernetes / Cilium / SPIFFE · OAuth 2.1 · MCP S
 
 Alongside security engineering, I run an independent **Applied AI Systems Lab** focused on consumer-GPU inference economics, coding-agent context profiling, durable agent execution, GRPO/RLVR post-training, and evaluation integrity. The notes link to measurements, reproduction steps and upstream changes.
 
+- **[Lab Note 10: 6.29M Context Slots at 361.8 tok/s on One 16 GB Laptop GPU](notes/basalt-6m-context-16gb-rtx5080.md)** — `4×1M + 2×512K + 4×256K` multi-agent serving (`5.17×` vs stock `6×1M`, `0.00 GiB` SSD spill, `9/9` simultaneous needles @ `900K+450K+200K`) via [`cuhawk/basalt`](https://github.com/cuhawk/basalt/tree/feat/kv-host-slab-pool) + [`cuhawk/basalt-swarm`](https://github.com/cuhawk/basalt-swarm) (`56.9 MiB` RSS).
 - **[Lab Note 1: RTX 5080 16 GB Offload Cliff & `llama.cpp` KV Audit](notes/rtx5080-27b-offload-cliff-and-kv-audit.md)** — Live `Qwen3.8-27B` sweep (`-62.0%` decode collapse when spilling just 8 layers) + `<think>` reinjection penalty (`6.7×` re-evaluated tokens/turn).
 - **[Lab Note 2: Coding-Agent Context Waste (`ctx-profiler`)](notes/coding-agent-context-waste-ctx-profiler.md)** — Exact MECE attribution across `8.5M` multi-agent tokens (`56.84%` avoidable waste, `-61.65%` under compaction).
 - **[Lab Note 3: 240-Kill `SIGKILL` Agent Chaos & Hierarchical RAG](notes/agent-chaos-and-doc-hierarchy-rag.md)** — `160` naive vs `80` uncoordinated vs `0` WAL-journal duplicate side effects, plus `0.5208 → 1.0000` Recall@5 document-hierarchy ablation.
@@ -55,6 +56,7 @@ I break enterprise web, cloud, and AI systems offensively—and build the determ
 
 | Repository | Focus | Core Technical Proof |
 | :--- | :--- | :--- |
+| **[`basalt-swarm`](https://github.com/cuhawk/basalt-swarm)** & **[`basalt` Fork](https://github.com/cuhawk/basalt/tree/feat/kv-host-slab-pool)** | Multi-Agent Tiered Context Serving (CUDA + Python) | `4×1M + 2×512K + 4×256K` (`6.29M` slots) on 16 GB RTX 5080 · `361.8 tok/s` (`5.17×`) · `0.00 GiB` SSD spill · `9/9` live needles @ `900K+450K+200K` · `0` memcheck errors · `46` pytest |
 | **[MCPShield](https://github.com/cuhawk/MCPShield)** | Zero-Trust MCP & Streamable HTTP Proxy | `4,000/4,000` unsafe calls blocked · `91.6%` BM25 token cut (`12/12` Recall@5) · `2.525 ms` Bubblewrap p50 · `128` pytest |
 | **[BastionAuth](https://github.com/cuhawk/BastionAuth)** | Go OAuth 2.1 + Postgres 16 `FORCE RLS` | PAR/RAR/JAR/DPoP/RFC 8693/7009/7662/8414/9728 + MCP CIMD · `4,365.89 req/s` (`16` workers) · `99` `-race` subtests |
 | **[AegisMesh](https://github.com/cuhawk/AegisMesh)** | Zero-Trust Policy Compiler & Prover | Cilium L7, Istio, SPIFFE, Gateway API, Tetragon, Kyverno, AWS/GCP IAM · `115/115` hostile mutations caught · `10.83 ms` p95 (`1k` nodes) |

@@ -10,6 +10,11 @@ Reproducible experiments across **consumer-GPU LLM inference**, **coding-agent c
 
 ## December 2026
 
+### 10. [6.29M Context Slots at 361.8 tok/s on One 16 GB Laptop GPU](basalt-6m-context-16gb-rtx5080.md)
+**Date:** `2026-12-13` · **Hardware:** `NVIDIA RTX 5080 Laptop 16 GB (sm_120)` + `60.9 GiB RAM` · **Repos:** [`basalt-swarm`](https://github.com/cuhawk/basalt-swarm) · [`basalt` (`feat/slot-tiers` + `feat/kv-host-slab-pool`)](https://github.com/cuhawk/basalt/tree/feat/kv-host-slab-pool) · **Raw JSON:** [`results_tiered_fork.json`](https://github.com/cuhawk/basalt-swarm/blob/main/bench/results_tiered_fork.json)
+
+Heterogeneous `--slot-tiers 4x1m,2x512k,4x256k`, a zero-recapture lazy pinned host KV slab pool (`KvHostSlabPool`), elastic `2 MiB` CUDA VMM QSA `idx_pooled` backing (`816 → 6,469` GPU experts), and a `56.9 MiB` zero-copy OpenAI/Anthropic swarm router run `10` concurrent tiered slots (`6.29M` virtual tokens) at **`361.76 tok/s`** (`5.17×` vs stock `6×1M`'s `70.0 t/s`) with **`0.00 GiB` SSD spill**, **`9/9`** verbatim needle recall simultaneously at **`900K + 450K + 200K`**, **`0` memcheck errors**, **`0` swap-out**, and **`0` CUDA Xid errors**.
+
 ### 9. [Compiling Tetragon eBPF Credential-File Guards & SARIF 2.1.0 Gates — Plus Fixing Denylist Bypass and FIFO Hangs in Nuclei](aegismesh-ebpf-fileguard-sarif.md)
 **Date:** `2026-12-10` · **Release:** [AegisMesh v1.1.0](https://github.com/cuhawk/AegisMesh/releases/tag/v1.1.0) · **Upstream PR:** [projectdiscovery/nuclei#8732](https://github.com/projectdiscovery/nuclei/pull/8732)
 

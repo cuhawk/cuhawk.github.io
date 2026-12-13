@@ -76,6 +76,7 @@ nav:
   - Home: index.md
   - Lab Notes:
     - All Lab Notes (RSS): notes/index.md
+    - 6.29M Context Slots at 361.8 tok/s on 16 GB VRAM: notes/basalt-6m-context-16gb-rtx5080.md
     - AegisMesh v1.1.0 eBPF FileGuard & SARIF 2.1.0: notes/aegismesh-ebpf-fileguard-sarif.md
     - MCPShield v1.2.0 RFC 9728 OAuth & Session Binding: notes/mcpshield-rfc9728-oauth-session-binding.md
     - KubeBlast v1.1.0 TokenRequest & OPA/Kyverno Policy Validation: notes/kubeblast-tokenrequest-runtime-socket-policy-validation.md
